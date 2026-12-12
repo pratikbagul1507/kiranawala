@@ -1,16 +1,19 @@
+// Backend address. Empty in development (Vite proxies /api); on Vercel set VITE_API_URL to the backend URL.
+export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 export async function api(path, { method = 'GET', body, form } = {}) {
   const opts = { method, credentials: 'include', headers: {} };
   if (form) opts.body = form;
   else if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
   let res;
-  try { res = await fetch(`/api${path}`, opts); }
+  try { res = await fetch(`${API_URL}/api${path}`, opts); }
   catch { throw { message: 'Cannot reach the server. Is the backend running?', errors: {} }; }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw { status: res.status, message: data.message || (res.status >= 500 ? 'Server is not running. Please start the backend and database (start.bat), then try again.' : 'Something went wrong'), errors: data.errors || {} };
   return data;
 }
 
-export const img = (f) => (f ? `/uploads/${f}` : null);
+export const img = (f) => (f ? `${API_URL}/uploads/${f}` : null);
 export const rupee = (n) => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
 export const strongPassword = (p = '') => p.length >= 8 && /[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p);

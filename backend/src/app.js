@@ -1,0 +1,84 @@
+import 'dotenv/config';
+import express from 'express';
+import mongoose from 'mongoose';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import bcrypt from 'bcryptjs';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import path from 'path';
+import authRoutes from './routes/auth.js';
+import shopRoutes from './routes/shops.js';
+import productRoutes from './routes/products.js';
+import orderRoutes from './routes/orders.js';
+import notificationRoutes from './routes/notifications.js';
+import adminRoutes from './routes/admin.js';
+import subscriptionRoutes from './routes/subscription.js';
+import Admin from './models/Admin.js';
+import Upload from './models/Upload.js';
+import { checkReminders } from './subscription.js';
+import { catalog, CATALOG_DIR } from './catalog.js';
+import { UPLOAD_DIR } from './middleware/upload.js';
+
+const app = express();
+app.set('trust proxy', 1); // behind Vercel's proxy: needed for rate limiting and secure cookies
+
+// CLIENT_URL can hold one site or several, separated by commas
+const allowed = (process.env.CLIENT_URL || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(cors({ origin: (origin, cb) => cb(null, !origin || allowed.includes(origin)), credentials: true }));
+app.use(express.json());
+app.use(cookieParser());
+
+// Connect to MongoDB once and reuse the connection between requests (serverless-friendly)
+let ready;
+export function connect() {
+  ready ||= (async () => {
+    await mongoose.connect(process.env.MONGO_URI);
+    const { ADMIN_EMAIL, ADMIN_MOBILE, ADMIN_PASSWORD } = process.env;
+    if (ADMIN_EMAIL && ADMIN_PASSWORD)
+      await Admin.updateOne({ email: ADMIN_EMAIL.toLowerCase() }, { mobile: ADMIN_MOBILE, password: await bcrypt.hash(ADMIN_PASSWORD, 12) }, { upsert: true });
+    console.log('MongoDB connected');
+  })().catch((e) => { ready = undefined; throw e; });
+  return ready;
+}
+app.use((_req, _res, next) => connect().then(() => next(), next));
+
+app.use('/uploads/catalog', express.static(path.join(CATALOG_DIR, 'img'), { maxAge: '1d' }));
+app.get('/uploads/:name', async (req, res, next) => {
+  try {
+    const f = await Upload.findOne({ name: req.params.name }).lean();
+    if (!f) return next();
+    res.set('Cache-Control', 'public, max-age=86400').type(f.type).send(f.data.buffer ? Buffer.from(f.data.buffer) : f.data);
+  } catch (e) { next(e); }
+});
+app.use('/uploads', express.static(UPLOAD_DIR));
+app.get('/api/catalog', (_req, res) => res.json({ items: catalog }));
+app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, message: { message: 'Too many attempts. Try again later.' } }));
+
+app.use('/api/auth', authRoutes);
+app.use('/api/shops', shopRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/subscription', subscriptionRoutes);
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+// Vercel Cron calls this once a day (a timer cannot run on serverless). Vercel sends CRON_SECRET as a Bearer token.
+app.get('/api/cron/reminders', async (req, res, next) => {
+  try {
+    const secret = process.env.CRON_SECRET;
+    if (!secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ message: 'Unauthorized' });
+    await checkReminders();
+    res.json({ ok: true });
+  } catch (e) { next(e); }
+});
+
+app.use((req, res) => res.status(404).json({ message: 'Not found' }));
+app.use((err, _req, res, _next) => {
+  console.error(err);
+  res.status(err.status || 400).json({ message: err.message || 'Server error' });
+});
+
+export default app;

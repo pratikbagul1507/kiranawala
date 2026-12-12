@@ -20,6 +20,7 @@ function features(source) {
 
 const load = (src) => new Promise((resolve, reject) => {
   const i = new Image();
+  i.crossOrigin = 'anonymous'; // needed when images come from the backend's own domain
   i.onload = () => resolve(i);
   i.onerror = reject;
   i.src = src;

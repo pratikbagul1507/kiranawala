@@ -26,9 +26,18 @@ app.set('trust proxy', 1); // behind Vercel's proxy: needed for rate limiting an
 // CLIENT_URL can hold one site or several, separated by commas
 const allowed = (process.env.CLIENT_URL || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+// Allowed: CLIENT_URL, any https://*.vercel.app site, and localhost (any port)
+function isAllowed(origin) {
+  if (!origin || allowed.includes(origin)) return true;
+  try {
+    const { protocol, hostname } = new URL(origin);
+    if (protocol === 'https:' && hostname.endsWith('.vercel.app')) return true;
+    return protocol === 'http:' && (hostname === 'localhost' || hostname === '127.0.0.1');
+  } catch { return false; }
+}
 app.use(cors({
   origin: (origin, cb) => {
-    const ok = !origin || allowed.includes(origin);
+    const ok = isAllowed(origin);
     if (!ok) console.warn(`CORS blocked origin ${origin}. Set CLIENT_URL to exactly this address (allowed now: ${allowed.join(', ') || 'none'})`);
     cb(null, ok);
   },
@@ -41,7 +50,8 @@ app.use(cookieParser());
 let ready;
 export function connect() {
   ready ||= (async () => {
-    await mongoose.connect(process.env.MONGO_URI);
+    // fail fast (8s) instead of hanging until Vercel kills the function if Atlas is unreachable
+    await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 8000 });
     const { ADMIN_EMAIL, ADMIN_MOBILE, ADMIN_PASSWORD } = process.env;
     if (ADMIN_EMAIL && ADMIN_PASSWORD)
       await Admin.updateOne({ email: ADMIN_EMAIL.toLowerCase() }, { mobile: ADMIN_MOBILE, password: await bcrypt.hash(ADMIN_PASSWORD, 12) }, { upsert: true });

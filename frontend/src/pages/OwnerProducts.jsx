@@ -48,7 +48,7 @@ export default function OwnerProducts() {
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {shown.map((p) => (
             <li key={p._id}><article className="card flex gap-3 p-3">
-              <figure className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-50 text-2xl">{p.image ? <img src={img(p.image)} alt={p.name} className="h-full w-full object-cover" /> : CATEGORY_EMOJI[p.category] || '🛒'}</figure>
+              <figure className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-50 text-2xl">{p.image ? <img loading="lazy" decoding="async" src={img(p.image)} alt={p.name} className="h-full w-full object-cover" /> : CATEGORY_EMOJI[p.category] || '🛒'}</figure>
               <div className="flex-1"><h2 className="font-semibold leading-tight">{p.name}</h2><LocalName id={p.catalogId} /><p className="text-xs text-ink-500">{p.unit} · {p.category}</p><p className="font-bold">{rupee(p.price)}</p></div>
               <div className="flex flex-col items-end gap-1 text-xs">
                 <button className={`rounded px-2 py-0.5 ${p.inStock ? 'bg-green-100 text-green-700' : 'bg-gray-200'}`} onClick={() => stock(p)}>{p.inStock ? 'In stock' : 'Out of stock'}</button>

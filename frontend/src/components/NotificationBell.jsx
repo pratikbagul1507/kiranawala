@@ -31,7 +31,7 @@ export default function NotificationBell() {
       lastSeen.current = Math.max(time, lastSeen.current || 0);
     } catch { /* try again on next poll */ }
   }, []);
-  useEffect(() => { load(); const t = setInterval(load, 8000); return () => clearInterval(t); }, [load]);
+  useEffect(() => { load(); const t = setInterval(() => document.hidden || load(), 15000); return () => clearInterval(t); }, [load]);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 10000); return () => clearTimeout(t); }, [toast]);
 
   const openItem = async (n) => {

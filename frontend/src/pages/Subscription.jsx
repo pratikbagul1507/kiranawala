@@ -14,7 +14,7 @@ export default function Subscription() {
   const [msg, setMsg] = useState(null);
 
   const load = useCallback(() => api('/subscription').then(setData).catch((e) => setMsg({ ok: false, text: e.message })), []);
-  useEffect(() => { load(); const t = setInterval(() => { load(); refresh(); }, 10000); return () => clearInterval(t); }, [load, refresh]);
+  useEffect(() => { load(); const t = setInterval(() => { if (!document.hidden) { load(); refresh(); } }, 15000); return () => clearInterval(t); }, [load, refresh]);
   if (!data) return <p className="p-10 text-center text-ink-500">{msg?.text || 'Loading…'}</p>;
   const a = data.access;
 

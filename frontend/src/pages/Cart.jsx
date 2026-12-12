@@ -72,7 +72,7 @@ export default function Cart() {
         <ul className="card mt-4 divide-y divide-ink-100">
           {list.map((i) => (
             <li key={i._id} className="flex items-center gap-3 p-4">
-              <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-brand-50 text-2xl">{i.image ? <img src={img(i.image)} alt="" className="h-full w-full object-cover" /> : CATEGORY_EMOJI[i.category] || '🛒'}</span>
+              <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-brand-50 text-2xl">{i.image ? <img loading="lazy" decoding="async" src={img(i.image)} alt="" className="h-full w-full object-cover" /> : CATEGORY_EMOJI[i.category] || '🛒'}</span>
               <div className="min-w-0 flex-1">
                 <p className="font-medium leading-tight">{i.name}</p>
                 <LocalName id={i.catalogId} />

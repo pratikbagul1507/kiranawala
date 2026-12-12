@@ -5,14 +5,14 @@ import Shop from '../models/Shop.js';
 import { access } from '../subscription.js';
 
 const findAccount = async ({ id, role }) => {
-  if (role !== 'admin') return User.findById(id);
-  const a = await Admin.findById(id);
+  if (role !== 'admin') return User.findById(id).lean();
+  const a = await Admin.findById(id).lean();
   return a && { _id: a._id, role: 'admin', firstName: 'Admin', lastName: '', email: a.email, mobile: a.mobile };
 };
 
 // closes owner actions when the shop is rejected, removed or not paid for
 export async function requireOpenShop(req, res, next) {
-  const shop = await Shop.findOne({ owner: req.user._id });
+  const shop = await Shop.findOne({ owner: req.user._id }).lean();
   if (!shop || access(shop).locked)
     return res.status(402).json({ message: 'Your shop is not active. Please check the Subscription page.' });
   next();

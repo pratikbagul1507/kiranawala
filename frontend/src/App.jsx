@@ -1,26 +1,33 @@
+import { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { lazyPage } from './lib/lazyPage.js';
+import { API_URL } from './lib/api.js';
 import Layout from './components/Layout.jsx';
 import ProtectedRoute, { GuestRoute, OpenShopRoute } from './components/ProtectedRoute.jsx';
 import Home from './pages/Home.jsx';
-import Register from './pages/Register.jsx';
-import RegisterForm from './pages/RegisterForm.jsx';
 import Login from './pages/Login.jsx';
-import Shops from './pages/Shops.jsx';
-import ShopDetail from './pages/ShopDetail.jsx';
-import Cart from './pages/Cart.jsx';
-import Orders from './pages/Orders.jsx';
-import OrderDetail from './pages/OrderDetail.jsx';
-import OwnerOrders from './pages/OwnerOrders.jsx';
-import OwnerProducts from './pages/OwnerProducts.jsx';
-import MyLocation from './pages/MyLocation.jsx';
-import BillBook from './pages/BillBook.jsx';
-import AdminDashboard from './pages/AdminDashboard.jsx';
-import Subscription from './pages/Subscription.jsx';
-import OwnerCatalog from './pages/OwnerCatalog.jsx';
-import NotFound from './pages/NotFound.jsx';
-import ProductForm from './pages/ProductForm.jsx';
+
+// Only Home and Login are in the first download; other pages load when they are opened.
+const Register = lazyPage(() => import('./pages/Register.jsx'));
+const RegisterForm = lazyPage(() => import('./pages/RegisterForm.jsx'));
+const Shops = lazyPage(() => import('./pages/Shops.jsx'));
+const ShopDetail = lazyPage(() => import('./pages/ShopDetail.jsx'));
+const Cart = lazyPage(() => import('./pages/Cart.jsx'));
+const Orders = lazyPage(() => import('./pages/Orders.jsx'));
+const OrderDetail = lazyPage(() => import('./pages/OrderDetail.jsx'));
+const OwnerOrders = lazyPage(() => import('./pages/OwnerOrders.jsx'));
+const OwnerProducts = lazyPage(() => import('./pages/OwnerProducts.jsx'));
+const MyLocation = lazyPage(() => import('./pages/MyLocation.jsx'));
+const BillBook = lazyPage(() => import('./pages/BillBook.jsx'));
+const AdminDashboard = lazyPage(() => import('./pages/AdminDashboard.jsx'));
+const Subscription = lazyPage(() => import('./pages/Subscription.jsx'));
+const OwnerCatalog = lazyPage(() => import('./pages/OwnerCatalog.jsx'));
+const NotFound = lazyPage(() => import('./pages/NotFound.jsx'));
+const ProductForm = lazyPage(() => import('./pages/ProductForm.jsx'));
 
 export default function App() {
+  // Wake the serverless backend (and its database) while the visitor is still reading or typing
+  useEffect(() => { fetch(`${API_URL}/api/health`).catch(() => {}); }, []);
   return (
     <Routes>
       <Route element={<Layout />}>

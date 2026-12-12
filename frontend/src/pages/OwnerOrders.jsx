@@ -11,7 +11,7 @@ export default function OwnerOrders() {
   const { user, refresh } = useAuth();
   const [orders, setOrders] = useState(null);
   const load = () => api('/orders').then((d) => setOrders(d.orders)).catch(() => setOrders((o) => o || []));
-  useEffect(() => { load(); const t = setInterval(load, 8000); return () => clearInterval(t); }, []);
+  useEffect(() => { load(); const t = setInterval(() => document.hidden || load(), 10000); return () => clearInterval(t); }, []);
   const toggle = async () => { await api('/products/shop/open', { method: 'PATCH', body: { isOpen: !user.shop.isOpen } }); refresh(); };
 
   return (

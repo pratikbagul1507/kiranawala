@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
-import mongoose from 'mongoose';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import compression from 'compression';
 import bcrypt from 'bcryptjs';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -19,6 +19,7 @@ import adminRoutes from './routes/admin.js';
 import subscriptionRoutes from './routes/subscription.js';
 import Admin from './models/Admin.js';
 import Upload from './models/Upload.js';
+import { connectDB } from '../config/db.js';
 import { checkReminders } from './subscription.js';
 import { catalog, CATALOG_DIR } from './catalog.js';
 import { UPLOAD_DIR } from './middleware/upload.js';
@@ -46,15 +47,15 @@ app.use(cors({
   },
   credentials: true,
 }));
-app.use(express.json());
+app.use(compression()); // smaller responses on mobile networks
+app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
 // Connect to MongoDB once and reuse the connection between requests (serverless-friendly)
 let ready;
 export function connect() {
   ready ||= (async () => {
-    // fail fast (8s) instead of hanging until Vercel kills the function if Atlas is unreachable
-    await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 8000 });
+    await connectDB();
     // Vercel keeps quotes and spaces pasted around a value, so strip them (e.g. "'pass#word'" -> pass#word)
     const clean = (v = '') => v.trim().replace(/^(['"])(.*)\1$/s, '$2');
     const ADMIN_EMAIL = clean(process.env.ADMIN_EMAIL), ADMIN_MOBILE = clean(process.env.ADMIN_MOBILE), ADMIN_PASSWORD = clean(process.env.ADMIN_PASSWORD);
@@ -71,7 +72,8 @@ export function connect() {
   return ready;
 }
 // These need no database, so they answer at once, even on a cold start
-app.get('/api/health', (_req, res) => res.json({ ok: true }));
+// health also starts the database connection (without waiting), so a ping wakes everything up
+app.get('/api/health', (_req, res) => { connect().catch(() => {}); res.json({ status: 'ok' }); });
 app.get('/api/catalog', (_req, res) => res.set('Cache-Control', 'public, max-age=3600').json({ items: catalog }));
 app.use('/uploads/catalog', express.static(path.join(CATALOG_DIR, 'img'), { maxAge: '7d' }));
 // A visitor with no login cookie is simply "not logged in" - no need to wait for the database
@@ -84,7 +86,7 @@ app.get('/uploads/:name', async (req, res, next) => {
   try {
     const f = await Upload.findOne({ name: req.params.name }).lean();
     if (!f) return next();
-    res.set('Cache-Control', 'public, max-age=86400').type(f.type).send(f.data.buffer ? Buffer.from(f.data.buffer) : f.data);
+    res.set('Cache-Control', 'public, max-age=31536000, immutable').type(f.type).send(f.data.buffer ? Buffer.from(f.data.buffer) : f.data);
   } catch (e) { next(e); }
 });
 app.use('/uploads', express.static(UPLOAD_DIR));

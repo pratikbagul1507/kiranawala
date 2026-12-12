@@ -2,6 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
 import Shop from '../models/Shop.js';
+import Product from '../models/Product.js';
 import Admin from '../models/Admin.js';
 import { uniqueSlug } from '../slug.js';
 import { LANGUAGES } from '../catalog.js';
@@ -16,11 +17,14 @@ const router = Router();
 
 async function publicUser(user) {
   if (user.role === 'admin') return user;
-  const u = user.toObject();
+  const u = { ...user };
   delete u.password;
   if (u.role === 'owner') {
-    u.shop = (await Shop.findOne({ owner: u._id }))?.toObject();
-    if (u.shop) u.shop.access = access(u.shop);
+    u.shop = await Shop.findOne({ owner: u._id }).lean();
+    if (u.shop) {
+      u.shop.access = access(u.shop);
+      u.shop.hasProducts = !!(await Product.exists({ shop: u.shop._id })); // saves the app a second request at login
+    }
   }
   return u;
 }
@@ -91,12 +95,15 @@ router.post('/login', guestOnly, async (req, res, next) => {
 
     const id = identifier.trim().toLowerCase();
     // admin first: the same mobile number may also have a shop or customer account
-    const admin = await Admin.findOne({ $or: [{ email: id }, { mobile: id }] }).select('+password');
+    const match = { $or: [{ email: id }, { mobile: id }] };
+    const [admin, user] = await Promise.all([
+      Admin.findOne(match).select('+password').lean(),
+      User.findOne(match).select('+password').lean(),
+    ]);
     if (admin && (await bcrypt.compare(password, admin.password))) {
       setSession(res, { _id: admin._id, role: 'admin' });
       return res.json({ user: { _id: admin._id, role: 'admin', firstName: 'Admin', lastName: '', email: admin.email } });
     }
-    const user = await User.findOne({ $or: [{ email: id }, { mobile: id }] }).select('+password');
     if (!user || !(await bcrypt.compare(password, user.password)))
       return res.status(401).json({ message: 'Incorrect email/mobile or password', errors: { password: 'Incorrect email/mobile or password' } });
     // older accounts were hashed with a slower setting: upgrade it once, so their next logins are quicker

@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -76,7 +77,7 @@ export default function Layout() {
           </Link>
         </div>
       )}
-      <main className="flex-1"><Outlet /></main>
+      <main className="flex-1"><Suspense fallback={<p className="p-10 text-center text-ink-500" role="status">Loading…</p>}><Outlet /></Suspense></main>
       <footer className="bg-ink-900 text-slate-300">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
           <div className="md:col-span-2"><Logo className="text-white" /><p className="mt-3 max-w-sm text-sm text-slate-400">KiranaWala connects neighbourhood kirana stores with customers who want fresh groceries and daily essentials at their door.</p></div>

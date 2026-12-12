@@ -21,7 +21,7 @@ export default function OrderDetail() {
   const owner = user.role === 'owner';
 
   const load = useCallback(() => api(`/orders/${id}`).then((d) => { setOrder(d.order); setError(''); }).catch((e) => setError(e.message)), [id]);
-  useEffect(() => { setOrder(null); load(); const t = setInterval(load, 8000); return () => clearInterval(t); }, [load]);
+  useEffect(() => { setOrder(null); load(); const t = setInterval(() => document.hidden || load(), 10000); return () => clearInterval(t); }, [load]);
 
   if (error) return <p role="alert" className="p-10 text-center text-red-600">{error}</p>;
   if (!order) return <p className="p-10 text-center text-ink-500">Loading…</p>;

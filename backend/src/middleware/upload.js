@@ -19,11 +19,12 @@ const parser = multer({
 async function persist(req, _res, next) {
   try {
     const files = [req.file, ...Object.values(req.files || {}).flat()].filter(Boolean);
-    for (const f of files) {
+    // save all pictures at the same time
+    await Promise.all(files.map(async (f) => {
       f.filename = crypto.randomUUID() + path.extname(f.originalname).toLowerCase();
       await Upload.create({ name: f.filename, type: f.mimetype, data: f.buffer });
       delete f.buffer;
-    }
+    }));
     next();
   } catch (e) { next(e); }
 }

@@ -42,7 +42,7 @@ export default function BillBook() {
   const [f, setF] = useState({ q: '', from: '', to: '', status: '' });
   const [shown, setShown] = useState(20);
   const load = () => api('/orders').then((d) => setOrders(d.orders)).catch(() => setOrders((o) => o || []));
-  useEffect(() => { load(); const t = setInterval(load, 15000); return () => clearInterval(t); }, []);
+  useEffect(() => { load(); const t = setInterval(() => document.hidden || load(), 20000); return () => clearInterval(t); }, []);
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setShown(20); };
 
   const party = (o) => (owner ? o.customer : o.shop) || {};

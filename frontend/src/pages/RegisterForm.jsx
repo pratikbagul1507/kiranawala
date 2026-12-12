@@ -6,6 +6,7 @@ import Field, { cls } from '../components/Field.jsx';
 import MapPicker from '../components/MapPicker.jsx';
 import ImagePicker from '../components/ImagePicker.jsx';
 import PasswordInput from '../components/PasswordInput.jsx';
+import { Spinner, useSlow } from '../components/Busy.jsx';
 import { compressImage } from '../lib/compress.js';
 import DeliveryFields from '../components/DeliveryFields.jsx';
 import { api, strongPassword, passwordScore } from '../lib/api.js';
@@ -27,6 +28,8 @@ export default function RegisterForm({ role }) {
   const [errors, setErrors] = useState({});
   const [serverMsg, setServerMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // blocks a second tap before the button has re-drawn
+  const slow = useSlow(busy);
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setErrors({ ...errors, [k]: undefined }); };
 
   const validate = () => {
@@ -49,7 +52,9 @@ export default function RegisterForm({ role }) {
   };
 
   const submit = async (ev) => {
-    ev.preventDefault(); setServerMsg('');
+    ev.preventDefault();
+    if (sending.current) return;
+    setServerMsg('');
     const e = validate(); setErrors(e);
     if (Object.keys(e).length) return;
     const fd = new FormData();
@@ -57,7 +62,7 @@ export default function RegisterForm({ role }) {
     fd.append('lat', loc.lat); fd.append('lng', loc.lng); fd.append('language', language);
     if (owner) { ['shopName', 'area', 'city', 'state', 'pincode'].forEach((k) => fd.append(k, f[k])); fd.append('shopAddress', f.address); Object.entries(delivery).forEach(([k, v]) => fd.append(k, v)); fd.append('qrPhonePe', qr.qrPhonePe); fd.append('qrGPay', qr.qrGPay); if (shopImage) fd.append('shopImage', shopImage); }
     else fd.append('address', f.address);
-    setBusy(true);
+    sending.current = true; setBusy(true);
     try {
       await api(`/auth/register/${role}`, { method: 'POST', form: fd });
       nav('/login', { state: { registered: true, owner } });
@@ -65,7 +70,7 @@ export default function RegisterForm({ role }) {
       setErrors({ ...err.errors, map: err.errors?.lat || err.errors?.lng });
       setServerMsg(err.message);
     }
-    setBusy(false);
+    sending.current = false; setBusy(false);
   };
 
   const score = passwordScore(f.password);
@@ -159,7 +164,8 @@ export default function RegisterForm({ role }) {
           )}
         </Field>
 
-        <button type="submit" className="btn w-full py-3" disabled={busy}>{busy ? 'Registering…' : 'Register'}</button>
+        <button type="submit" className="btn w-full py-3" disabled={busy}>{busy ? <><Spinner /> Registering…</> : 'Register'}</button>
+        {slow && <p role="status" className="text-center text-sm text-ink-500">Uploading on a slow network can take a little while. Please keep this page open.</p>}
         <p className="text-center text-sm text-ink-500">{owner ? "Not a shop owner?" : "Own a kirana store?"} <Link to={owner ? "/register/customer" : "/register/owner"} className="font-semibold text-brand-600">Register as {owner ? "customer" : "owner"}</Link> · Already have an account? <Link to="/login" className="font-semibold text-brand-600">Login</Link></p>
       </form>
     </AuthShell>

@@ -34,7 +34,7 @@ export default function AdminShopCard({ shop, plans, onDone, onEdit }) {
     <article className={`card p-4 ${a.status === 'pending' || claim ? 'border-brand-500' : ''}`}>
       <div className="flex gap-4">
         <figure className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-50 text-3xl">
-          {shop.image ? <img src={img(shop.image)} alt={shop.name} className="h-full w-full object-cover" /> : '🏪'}
+          {shop.image ? <img loading="lazy" decoding="async" src={img(shop.image)} alt={shop.name} className="h-full w-full object-cover" /> : '🏪'}
         </figure>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2"><h2 className="font-bold">{shop.name}</h2><span className={`chip ${STATUS[a.status][1]}`}>{STATUS[a.status][0]}</span></div>

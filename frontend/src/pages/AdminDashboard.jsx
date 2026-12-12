@@ -34,7 +34,7 @@ export default function AdminDashboard() {
   const [msg, setMsg] = useState(null);
 
   const load = useCallback(() => api('/admin/shops').then(setData).catch((e) => setMsg({ ok: false, text: e.message })), []);
-  useEffect(() => { load(); const t = setInterval(load, 10000); return () => clearInterval(t); }, [load]);
+  useEffect(() => { load(); const t = setInterval(() => document.hidden || load(), 15000); return () => clearInterval(t); }, [load]);
   useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(null), 5000); return () => clearTimeout(t); }, [msg]);
   const done = async (text, ok = true) => { setMsg({ ok, text }); await load(); };
 

@@ -1,9 +1,5 @@
-// Vercel serverless entry: every request is rewritten to this file (see vercel.json)
-import app, { connect } from '../src/app.js';
-
-export default async function handler(req, res) {
-  // Wait for MongoDB (cached after the first request) before handling anything.
-  // If it fails, the app still answers (with CORS headers and a JSON error) instead of hanging.
-  await connect().catch(() => {});
-  return app(req, res);
-}
+// Vercel serverless entry: every request is rewritten to this file (see vercel.json).
+// Routes that need the database wait for it inside the app (see src/app.js); health, catalog and
+// "am I logged in?" for guests answer straight away, even on a cold start.
+import app from '../src/app.js';
+export default app;

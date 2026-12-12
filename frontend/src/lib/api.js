@@ -13,11 +13,15 @@ export async function api(path, { method = 'GET', body, form } = {}) {
   if (form) opts.body = form;
   else if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
   let res;
+  const timer = new AbortController();
+  const stop = setTimeout(() => timer.abort(), 30000); // never keep the page loading forever
+  opts.signal = timer.signal;
   try { res = await fetch(`${API_URL}/api${path}`, opts); }
   catch (e) {
     console.error(`Request to ${API_URL}/api${path} failed:`, e);
-    throw { message: `Cannot reach the server${API_URL ? ` (${API_URL})` : ''}. Check that the backend is running and VITE_API_URL is its correct address.`, errors: {} };
+    throw { message: e.name === 'AbortError' ? 'The server is taking too long. Please check your internet and try again.' : `Cannot reach the server${API_URL ? ` (${API_URL})` : ''}. Check that the backend is running and VITE_API_URL is its correct address.`, errors: {} };
   }
+  clearTimeout(stop);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw { status: res.status, message: data.message || (res.status === 413 ? 'The photos are too large. Choose smaller images.' : res.status >= 500 ? 'The server had a problem. Please try again in a moment.' : 'Something went wrong'), errors: data.errors || {} };
   return data;

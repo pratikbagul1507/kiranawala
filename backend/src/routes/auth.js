@@ -10,6 +10,7 @@ import { upload } from '../middleware/upload.js';
 import { requireAuth, guestOnly, setSession, COOKIE, cookieOptions } from '../middleware/auth.js';
 import { validateRegistration } from '../validate.js';
 import { readDelivery } from '../delivery.js';
+import { HASH_COST, needsRehash } from '../hash.js';
 
 const router = Router();
 
@@ -48,7 +49,7 @@ async function register(req, res, role) {
     lastName: b.lastName.trim(),
     mobile: b.mobile,
     email: b.email,
-    password: await bcrypt.hash(b.password, 12),
+    password: await bcrypt.hash(b.password, HASH_COST),
     language: LANGUAGES.includes(b.language) ? b.language : 'en',
     ...(role === 'customer' && { address: b.address.trim(), location: { lat: +b.lat, lng: +b.lng } }),
   });
@@ -98,6 +99,8 @@ router.post('/login', guestOnly, async (req, res, next) => {
     const user = await User.findOne({ $or: [{ email: id }, { mobile: id }] }).select('+password');
     if (!user || !(await bcrypt.compare(password, user.password)))
       return res.status(401).json({ message: 'Incorrect email/mobile or password', errors: { password: 'Incorrect email/mobile or password' } });
+    // older accounts were hashed with a slower setting: upgrade it once, so their next logins are quicker
+    if (needsRehash(user.password)) await User.updateOne({ _id: user._id }, { password: await bcrypt.hash(password, HASH_COST) });
     setSession(res, user);
     res.json({ user: await publicUser(user) });
   } catch (e) { next(e); }

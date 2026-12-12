@@ -7,6 +7,9 @@ import bcrypt from 'bcryptjs';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import path from 'path';
+import crypto from 'crypto';
+import { HASH_COST } from './hash.js';
+import { COOKIE } from './middleware/auth.js';
 import authRoutes from './routes/auth.js';
 import shopRoutes from './routes/shops.js';
 import productRoutes from './routes/products.js';
@@ -55,15 +58,28 @@ export function connect() {
     // Vercel keeps quotes and spaces pasted around a value, so strip them (e.g. "'pass#word'" -> pass#word)
     const clean = (v = '') => v.trim().replace(/^(['"])(.*)\1$/s, '$2');
     const ADMIN_EMAIL = clean(process.env.ADMIN_EMAIL), ADMIN_MOBILE = clean(process.env.ADMIN_MOBILE), ADMIN_PASSWORD = clean(process.env.ADMIN_PASSWORD);
-    if (ADMIN_EMAIL && ADMIN_PASSWORD)
-      await Admin.updateOne({ email: ADMIN_EMAIL.toLowerCase() }, { mobile: ADMIN_MOBILE, password: await bcrypt.hash(ADMIN_PASSWORD, 12) }, { upsert: true });
+    if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+      // Hashing a password is slow, so do it only when the admin values in the environment have changed
+      const key = crypto.createHmac('sha256', process.env.JWT_SECRET || '').update(`${ADMIN_EMAIL}|${ADMIN_MOBILE}|${ADMIN_PASSWORD}`).digest('hex');
+      const email = ADMIN_EMAIL.toLowerCase();
+      const current = await Admin.findOne({ email }).select('+envKey').lean();
+      if (current?.envKey !== key)
+        await Admin.updateOne({ email }, { mobile: ADMIN_MOBILE, password: await bcrypt.hash(ADMIN_PASSWORD, HASH_COST), envKey: key }, { upsert: true });
+    }
     console.log('MongoDB connected');
   })().catch((e) => { ready = undefined; throw e; });
   return ready;
 }
+// These need no database, so they answer at once, even on a cold start
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+app.get('/api/catalog', (_req, res) => res.set('Cache-Control', 'public, max-age=3600').json({ items: catalog }));
+app.use('/uploads/catalog', express.static(path.join(CATALOG_DIR, 'img'), { maxAge: '7d' }));
+// A visitor with no login cookie is simply "not logged in" - no need to wait for the database
+app.get('/api/auth/me', (req, res, next) => (req.cookies[COOKIE] ? next() : res.status(401).json({ message: 'Please log in to continue.' })));
+app.post('/api/auth/logout', (req, res, next) => (req.cookies[COOKIE] ? next() : res.json({ message: 'Logged out' })));
+
 app.use((_req, _res, next) => connect().then(() => next(), next));
 
-app.use('/uploads/catalog', express.static(path.join(CATALOG_DIR, 'img'), { maxAge: '1d' }));
 app.get('/uploads/:name', async (req, res, next) => {
   try {
     const f = await Upload.findOne({ name: req.params.name }).lean();
@@ -72,7 +88,6 @@ app.get('/uploads/:name', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 app.use('/uploads', express.static(UPLOAD_DIR));
-app.get('/api/catalog', (_req, res) => res.json({ items: catalog }));
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, message: { message: 'Too many attempts. Try again later.' } }));
 
 app.use('/api/auth', authRoutes);
@@ -82,7 +97,6 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/subscription', subscriptionRoutes);
-app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 // Vercel Cron calls this once a day (a timer cannot run on serverless). Vercel sends CRON_SECRET as a Bearer token.
 app.get('/api/cron/reminders', async (req, res, next) => {

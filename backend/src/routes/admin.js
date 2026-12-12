@@ -8,6 +8,7 @@ import Notification from '../models/Notification.js';
 import { getSettings, plans } from '../models/Settings.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { upload } from '../middleware/upload.js';
+import { HASH_COST } from '../hash.js';
 import { validateRegistration, strongPassword } from '../validate.js';
 import { access, endOfDay, notify, showDate } from '../subscription.js';
 import { uniqueSlug } from '../slug.js';
@@ -43,7 +44,7 @@ router.post('/shops', files, wrap(async (req, res) => {
   if (Object.keys(errors).length) return res.status(400).json({ message: Object.values(errors)[0], errors });
   if (await User.exists({ $or: [{ email: b.email.toLowerCase() }, { mobile: b.mobile }] }))
     return res.status(409).json({ message: 'This email or mobile is already registered' });
-  const owner = await User.create({ role: 'owner', firstName: text(b.firstName), lastName: text(b.lastName), mobile: b.mobile, email: b.email, password: await bcrypt.hash(b.password, 12) });
+  const owner = await User.create({ role: 'owner', firstName: text(b.firstName), lastName: text(b.lastName), mobile: b.mobile, email: b.email, password: await bcrypt.hash(b.password, HASH_COST) });
   const file = (k) => req.files?.[k]?.[0]?.filename;
   const shop = await Shop.create({
     owner: owner._id, name: text(b.shopName), slug: await uniqueSlug(b.shopName), address: text(b.shopAddress),
@@ -67,7 +68,7 @@ router.put('/shops/:id', files, wrap(async (req, res) => {
     return res.status(409).json({ message: 'This email or mobile belongs to another account' });
 
   Object.assign(owner, { firstName: text(b.firstName), lastName: text(b.lastName), mobile: b.mobile, email });
-  if (b.password) owner.password = await bcrypt.hash(b.password, 12);
+  if (b.password) owner.password = await bcrypt.hash(b.password, HASH_COST);
   await owner.save();
   Object.assign(shop, { name: text(b.shopName), address: text(b.shopAddress), city: text(b.city), state: text(b.state), pincode: text(b.pincode), mobile: b.mobile, email });
   if (b.lat && b.lng) shop.location = { lat: +b.lat, lng: +b.lng };

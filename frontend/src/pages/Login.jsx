@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import AuthShell from '../components/AuthShell.jsx';
 import Field, { cls } from '../components/Field.jsx';
+import PasswordInput from '../components/PasswordInput.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../lib/api.js';
 import { homeFor } from '../components/ProtectedRoute.jsx';
@@ -49,7 +50,7 @@ export default function Login() {
           {(i, er) => <input id={i} className={cls(er)} value={id} onChange={(e) => { setId(e.target.value); setErrors({}); }} autoComplete="username" />}
         </Field>
         <Field label="Password" error={errors.password}>
-          {(i, er) => <input id={i} type="password" className={cls(er)} value={pw} onChange={(e) => { setPw(e.target.value); setErrors({}); }} autoComplete="current-password" />}
+          {(i, er) => <PasswordInput id={i} className={cls(er)} value={pw} onChange={(e) => { setPw(e.target.value); setErrors({}); }} autoComplete="current-password" />}
         </Field>
         <button className="btn w-full py-3" disabled={busy}>{busy ? 'Logging in…' : 'Login'}</button>
         <p className="text-center text-sm text-ink-500">New here? <Link to="/register" className="font-semibold text-brand-600">Create an account</Link></p>

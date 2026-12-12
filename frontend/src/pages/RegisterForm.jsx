@@ -5,6 +5,7 @@ import Seo from '../components/Seo.jsx';
 import Field, { cls } from '../components/Field.jsx';
 import MapPicker from '../components/MapPicker.jsx';
 import ImagePicker from '../components/ImagePicker.jsx';
+import PasswordInput from '../components/PasswordInput.jsx';
 import { compressImage } from '../lib/compress.js';
 import DeliveryFields from '../components/DeliveryFields.jsx';
 import { api, strongPassword, passwordScore } from '../lib/api.js';
@@ -149,7 +150,7 @@ export default function RegisterForm({ role }) {
         <Field label="Password" error={errors.password}>
           {(id, er) => (
             <>
-              <input id={id} type="password" autoComplete="new-password" className={cls(er)} value={f.password} onChange={set('password')} aria-invalid={!!er} />
+              <PasswordInput id={id} autoComplete="new-password" className={cls(er)} value={f.password} onChange={set('password')} aria-invalid={!!er} />
               <div className="mt-2 flex gap-1" aria-hidden="true">
                 {[1, 2, 3, 4, 5].map((i) => <span key={i} className={`h-1.5 flex-1 rounded ${i <= score ? (score < 3 ? 'bg-red-500' : score < 5 ? 'bg-yellow-500' : 'bg-green-500') : 'bg-gray-200'}`} />)}
               </div>

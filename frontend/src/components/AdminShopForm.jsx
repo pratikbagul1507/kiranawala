@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import MapPicker from './MapPicker.jsx';
 import ImagePicker from './ImagePicker.jsx';
+import PasswordInput from './PasswordInput.jsx';
 import { api, strongPassword } from '../lib/api.js';
 
 // Add a shop (shop = null) or edit one
@@ -17,7 +18,10 @@ export default function AdminShopForm({ shop, onSaved, onCancel }) {
 
   const input = (k, label, type = 'text') => (
     <label className="block text-xs font-semibold">{label}
-      <input type={type} className="input mt-1" value={f[k]} autoComplete="off" onChange={(e) => { setF({ ...f, [k]: e.target.value }); setError(''); }} />
+      {(() => {
+        const p = { className: 'input mt-1', value: f[k], autoComplete: 'off', onChange: (e) => { setF({ ...f, [k]: e.target.value }); setError(''); } };
+        return type === 'password' ? <PasswordInput {...p} /> : <input type={type} {...p} />;
+      })()}
     </label>
   );
 

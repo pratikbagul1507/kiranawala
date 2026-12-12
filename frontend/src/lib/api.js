@@ -19,7 +19,7 @@ export async function api(path, { method = 'GET', body, form } = {}) {
     throw { message: `Cannot reach the server${API_URL ? ` (${API_URL})` : ''}. Check that the backend is running and VITE_API_URL is its correct address.`, errors: {} };
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw { status: res.status, message: data.message || (res.status >= 500 ? 'Server is not running. Please start the backend and database (start.bat), then try again.' : 'Something went wrong'), errors: data.errors || {} };
+  if (!res.ok) throw { status: res.status, message: data.message || (res.status === 413 ? 'The photos are too large. Choose smaller images.' : res.status >= 500 ? 'The server had a problem. Please try again in a moment.' : 'Something went wrong'), errors: data.errors || {} };
   return data;
 }
 

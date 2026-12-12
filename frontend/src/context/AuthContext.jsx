@@ -15,12 +15,15 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     refresh();
     // login/logout in another tab is picked up when this tab is opened again
-    window.addEventListener('focus', refresh);
-    return () => window.removeEventListener('focus', refresh);
+    // Not on register/login pages: closing the camera or file picker also fires 'focus', and a refresh
+    // in the middle of filling a form could send the visitor away.
+    const onFocus = () => { if (!/^\/(register|login)/.test(window.location.pathname)) refresh(); };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, [refresh]);
 
   const login = async (identifier, password) => { const { user } = await api('/auth/login', { method: 'POST', body: { identifier, password } }); setUser(user); return user; };
-  const logout = async () => { await api('/auth/logout', { method: 'POST' }); setUser(null); };
+  const logout = async () => { try { await api('/auth/logout', { method: 'POST' }); } finally { setUser(null); } };
 
   return <Ctx.Provider value={{ user, loading, login, logout, refresh }}>{children}</Ctx.Provider>;
 }

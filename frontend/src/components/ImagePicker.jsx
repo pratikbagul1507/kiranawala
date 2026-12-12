@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { compressImage } from '../lib/compress.js';
 
 // Pick an image from the gallery/files OR take a photo with the device camera.
 export default function ImagePicker({ file, onChange, existing, error }) {
@@ -13,7 +14,11 @@ export default function ImagePicker({ file, onChange, existing, error }) {
     return () => URL.revokeObjectURL(url);
   }, [file]);
 
-  const handle = (e) => { onChange(e.target.files[0] || null); e.target.value = ''; };
+  const handle = async (e) => {
+    const f = e.target.files[0] || null;
+    e.target.value = '';
+    onChange(f ? await compressImage(f) : null);
+  };
   const shown = preview || existing;
 
   return (

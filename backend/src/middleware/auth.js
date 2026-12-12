@@ -20,14 +20,17 @@ export async function requireOpenShop(req, res, next) {
 
 export const COOKIE = 'kirana_session';
 
+// Same attributes for setting and clearing: a cross-site cookie (Vercel) is only removed if they match
+export const cookieOptions = {
+  httpOnly: true,
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // none: frontend and API are on different Vercel domains
+  secure: process.env.NODE_ENV === 'production',
+  path: '/',
+};
+
 export function setSession(res, user) {
   const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
-  res.cookie(COOKIE, token, {
-    httpOnly: true,
-    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // none: frontend and API are on different Vercel domains
-    secure: process.env.NODE_ENV === 'production',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
+  res.cookie(COOKIE, token, { ...cookieOptions, maxAge: 7 * 24 * 60 * 60 * 1000 });
 }
 
 export async function requireAuth(req, res, next) {

@@ -7,7 +7,7 @@ import { uniqueSlug } from '../slug.js';
 import { LANGUAGES } from '../catalog.js';
 import { access } from '../subscription.js';
 import { upload } from '../middleware/upload.js';
-import { requireAuth, guestOnly, setSession, COOKIE } from '../middleware/auth.js';
+import { requireAuth, guestOnly, setSession, COOKIE, cookieOptions } from '../middleware/auth.js';
 import { validateRegistration } from '../validate.js';
 import { readDelivery } from '../delivery.js';
 
@@ -103,7 +103,7 @@ router.post('/login', guestOnly, async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-router.post('/logout', (_req, res) => { res.clearCookie(COOKIE); res.json({ message: 'Logged out' }); });
+router.post('/logout', (_req, res) => { res.clearCookie(COOKIE, cookieOptions); res.json({ message: 'Logged out' }); });
 router.get('/me', requireAuth, async (req, res, next) => { try { res.json({ user: await publicUser(req.user) }); } catch (e) { next(e); } });
 
 // Move the shop pin (owner) or the delivery pin (customer)

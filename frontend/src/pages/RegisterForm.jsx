@@ -5,6 +5,7 @@ import Seo from '../components/Seo.jsx';
 import Field, { cls } from '../components/Field.jsx';
 import MapPicker from '../components/MapPicker.jsx';
 import ImagePicker from '../components/ImagePicker.jsx';
+import { compressImage } from '../lib/compress.js';
 import DeliveryFields from '../components/DeliveryFields.jsx';
 import { api, strongPassword, passwordScore } from '../lib/api.js';
 import { LANGUAGES, languageForState } from '../lib/lang.js';
@@ -130,7 +131,7 @@ export default function RegisterForm({ role }) {
               <Field key={k} label={l} error={errors[k]}>
                 {(id, er) => (
                   <input id={id} type="file" accept="image/png,image/jpeg,image/webp" className={cls(er)} aria-invalid={!!er}
-                    onChange={(e) => { setQr({ ...qr, [k]: e.target.files[0] || null }); setErrors({ ...errors, [k]: undefined }); }} />
+                    onChange={async (e) => { const f = e.target.files[0]; setErrors({ ...errors, [k]: undefined }); setQr({ ...qr, [k]: f ? await compressImage(f, 1600, 0.9) : null }); }} />
                 )}
               </Field>
             ))}

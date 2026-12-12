@@ -4,7 +4,9 @@ function cleanUrl(u = '') {
   u = u.trim().replace(/\/+$/, '').replace(/\/api$/i, '');
   return u && !/^https?:\/\//i.test(u) ? `https://${u}` : u;
 }
-export const API_URL = cleanUrl(import.meta.env.VITE_API_URL);
+// Deployed build: use VITE_API_URL, or this address if it is empty. Local dev stays empty so Vite's proxy is used.
+const DEFAULT_API_URL = 'https://kiranawala-tau.vercel.app';
+export const API_URL = cleanUrl(import.meta.env.VITE_API_URL) || (import.meta.env.PROD ? DEFAULT_API_URL : '');
 
 export async function api(path, { method = 'GET', body, form } = {}) {
   const opts = { method, credentials: 'include', headers: {} };

@@ -1,0 +1,3059 @@
+[
+ {
+  "id": "basmati-rice",
+  "name": "Basmati Rice",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "বাসমতী",
+   "hi": "बासमती चावल",
+   "ml": "ബസുമതി",
+   "ta": "பாசுமதி",
+   "te": "బాస్మతి బియ్యం",
+   "mr": "बासमती तांदूळ"
+  },
+  "image": "basmati-rice.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Khyma_and_Basmati_rice.jpg/330px-Khyma_and_Basmati_rice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "rice",
+  "name": "Rice",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "চাউল",
+   "bn": "চাল",
+   "hi": "चावल",
+   "kn": "ಅಕ್ಕಿ",
+   "ml": "അരി",
+   "mr": "तांदूळ",
+   "or": "ଚାଉଳ",
+   "pa": "ਚਾਵਲ",
+   "ta": "நெல்",
+   "te": "బియ్యం"
+  },
+  "image": "rice.jpg",
+  "photo": true
+ },
+ {
+  "id": "gehu-atta-wheat-flour",
+  "name": "Gehu Atta (Wheat Flour)",
+  "category": "Atta, Rice & Dal",
+  "unit": "5 kg",
+  "loose": true,
+  "names": {
+   "bn": "আটা (দক্ষিণ এশিয়া)",
+   "hi": "गेहूं का आटा",
+   "mr": "गव्हाचे पीठ"
+  },
+  "image": "gehu-atta-wheat-flour.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Atta_flour.jpg/330px-Atta_flour.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "wheat",
+  "name": "Wheat",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "গম",
+   "bn": "গম",
+   "gu": "ઘઉં",
+   "hi": "गेहूं",
+   "kn": "ಗೋಧಿ",
+   "ml": "ഗോതമ്പ്",
+   "mr": "गहू",
+   "pa": "ਕਣਕ",
+   "ta": "கோதுமை",
+   "te": "గోధుమ"
+  },
+  "image": "wheat.svg",
+  "photo": false
+ },
+ {
+  "id": "maida",
+  "name": "Maida",
+  "category": "Atta, Rice & Dal",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "ময়দা (এশিয়া)",
+   "hi": "मैदा",
+   "kn": "ಮೈದಾ",
+   "ml": "മൈദ",
+   "ta": "மைதா",
+   "te": "మైదాపిండి",
+   "mr": "मैदा"
+  },
+  "image": "maida.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Maida_flour.jpg/330px-Maida_flour.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "besan-gram-flour",
+  "name": "Besan (Gram Flour)",
+  "category": "Atta, Rice & Dal",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "বেসন",
+   "hi": "बेसन",
+   "kn": "ಕಡಲೆ ಹಿಟ್ಟು",
+   "mr": "बेसन",
+   "pa": "ਬੇਸਨ",
+   "ta": "கடலை மாவு",
+   "te": "శనగపిండి"
+  },
+  "image": "besan-gram-flour.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Gram_flour_AvL.jpg/330px-Gram_flour_AvL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "rava-suji",
+  "name": "Rava (Suji)",
+  "category": "Atta, Rice & Dal",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "সুজি",
+   "gu": "સોજી",
+   "hi": "सूजी (रवा)",
+   "kn": "ರವೆ",
+   "ta": "ரவை",
+   "mr": "रवा"
+  },
+  "image": "rava-suji.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sa_semolina_far.jpg/330px-Sa_semolina_far.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "poha",
+  "name": "Poha",
+  "category": "Atta, Rice & Dal",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "as": "চিৰা",
+   "bn": "চিঁড়া",
+   "gu": "પૌંઆ",
+   "hi": "पोहा",
+   "kn": "ಅವಲಕ್ಕಿ",
+   "ml": "അവൽ",
+   "mr": "पोहे",
+   "or": "ଚୁଡ଼ା",
+   "pa": "ਪੋਹਾ",
+   "ta": "அவல்",
+   "te": "అటుకులు"
+  },
+  "image": "poha.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Poha.jpg/330px-Poha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "murmura-puffed-rice",
+  "name": "Murmura (Puffed Rice)",
+  "category": "Atta, Rice & Dal",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "as": "মুড়ি",
+   "bn": "মুড়ি",
+   "kn": "ಮಂಡಕ್ಕಿ",
+   "ml": "മലർ",
+   "or": "ମୁଢ଼ି",
+   "ta": "பொரி",
+   "te": "బొరుగులు",
+   "hi": "मुरमुरा",
+   "mr": "मुरमुरे"
+  },
+  "image": "murmura-puffed-rice.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/PuffedRice.jpg/330px-PuffedRice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "sabudana",
+  "name": "Sabudana",
+  "category": "Atta, Rice & Dal",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "সাগু",
+   "gu": "સાબુદાણા",
+   "hi": "साबूदाना",
+   "kn": "ಸಬ್ಬಕ್ಕಿ",
+   "ml": "പനനൂറ്",
+   "mr": "साबुदाणा",
+   "ta": "சவ்வரிசி",
+   "te": "సగ్గుబియ్యం"
+  },
+  "image": "sabudana.svg",
+  "photo": false
+ },
+ {
+  "id": "jowar",
+  "name": "Jowar",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "জোৱাৰ",
+   "bn": "জোয়ার",
+   "hi": "ज्वार",
+   "pa": "ਜਵਾਰ (ਚਰ੍ਹੀ)",
+   "ta": "சோளம் சிறுதானியம்",
+   "mr": "ज्वारी"
+  },
+  "image": "jowar.svg",
+  "photo": false
+ },
+ {
+  "id": "bajra",
+  "name": "Bajra",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "gu": "બાજરો",
+   "hi": "बाजरा",
+   "kn": "ಸಜ್ಜೆ",
+   "ml": "ബജ്റ",
+   "mr": "बाजरी",
+   "pa": "ਬਾਜਰਾ",
+   "ta": "கம்பு",
+   "te": "సజ్జలు"
+  },
+  "image": "bajra.svg",
+  "photo": false
+ },
+ {
+  "id": "ragi",
+  "name": "Ragi",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "gu": "નાગલી",
+   "hi": "रागी",
+   "kn": "ರಾಗಿ",
+   "ml": "മുത്താറി",
+   "mr": "नाचणी",
+   "pa": "ਰਾਗੀ",
+   "ta": "கேழ்வரகு",
+   "te": "రాగులు"
+  },
+  "image": "ragi.svg",
+  "photo": false
+ },
+ {
+  "id": "maize",
+  "name": "Maize",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "মাকৈ",
+   "bn": "ভুট্টা",
+   "gu": "મકાઈ",
+   "hi": "मक्का",
+   "kn": "ಮೆಕ್ಕೆ ಜೋಳ",
+   "ml": "ചോളം",
+   "mr": "मका",
+   "or": "ମକା",
+   "pa": "ਮੱਕੀ",
+   "ta": "மக்காச்சோளம்",
+   "te": "మొక్కజొన్న"
+  },
+  "image": "maize.svg",
+  "photo": false
+ },
+ {
+  "id": "oats",
+  "name": "Oats",
+  "category": "Atta, Rice & Dal",
+  "unit": "500 g",
+  "loose": false,
+  "names": {
+   "as": "অ'ট",
+   "bn": "জই",
+   "hi": "ओट्स",
+   "kn": "ತೋಕೆ ಗೋಧಿ",
+   "ml": "ഓട്സ്",
+   "mr": "ओट्स",
+   "pa": "ਜਵੀ",
+   "ta": "காடைக்கண்ணி",
+   "te": "ఓట్స్"
+  },
+  "image": "oats.svg",
+  "photo": false
+ },
+ {
+  "id": "dalia-broken-wheat",
+  "name": "Dalia (Broken Wheat)",
+  "category": "Atta, Rice & Dal",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "pa": "ਬੁਲਗੁਰ",
+   "te": "బుల్గుర్",
+   "hi": "दलिया",
+   "mr": "दलिया"
+  },
+  "image": "dalia-broken-wheat.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Bulgur.jpg/330px-Bulgur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "vermicelli",
+  "name": "Vermicelli",
+  "category": "Atta, Rice & Dal",
+  "unit": "400 g",
+  "loose": false,
+  "names": {
+   "hi": "सेवई",
+   "ta": "சேமியா",
+   "te": "సేమియా",
+   "mr": "शेवया"
+  },
+  "image": "vermicelli.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Fideo_%28coiled_vermicelli%29.JPG/330px-Fideo_%28coiled_vermicelli%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "toor-dal",
+  "name": "Toor Dal",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "অড়হর",
+   "gu": "તુવેર",
+   "hi": "तूर दाल",
+   "kn": "ತೊಗರಿ ಕಾಳು",
+   "ml": "തുവര",
+   "mr": "तूर डाळ",
+   "pa": "ਅਰਹਰ",
+   "ta": "துவரை",
+   "te": "కందులు"
+  },
+  "image": "toor-dal.jpg",
+  "photo": true
+ },
+ {
+  "id": "chana-dal",
+  "name": "Chana Dal",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "বুট",
+   "bn": "ছোলা",
+   "gu": "ચણા",
+   "hi": "चना दाल",
+   "kn": "ಕಡಲೆ",
+   "ml": "കടല",
+   "mr": "चणा डाळ",
+   "or": "ଚଣା",
+   "pa": "ਛੋਲੇ",
+   "ta": "கொண்டைக் கடலை",
+   "te": "శనగలు"
+  },
+  "image": "chana-dal.svg",
+  "photo": false
+ },
+ {
+  "id": "moong-dal",
+  "name": "Moong Dal",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "দাইল",
+   "bn": "ডাল",
+   "gu": "દાળ",
+   "hi": "मूंग दाल",
+   "kn": "ತೊವ್ವೆ",
+   "mr": "मूग डाळ",
+   "or": "ଡାଲି",
+   "pa": "ਦਾਲ",
+   "ta": "பருப்பு",
+   "te": "పప్పు"
+  },
+  "image": "moong-dal.svg",
+  "photo": false
+ },
+ {
+  "id": "moong-whole",
+  "name": "Moong (Whole)",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "মুগ",
+   "gu": "મગ",
+   "hi": "साबुत मूंग",
+   "kn": "ಹೆಸರು ಕಾಳು",
+   "ml": "ചെറുപയർ",
+   "mr": "मूग",
+   "pa": "ਮੂੰਗੀ",
+   "ta": "பாசிப் பயறு",
+   "te": "పెసలు"
+  },
+  "image": "moong-whole.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mung_beans_%28Vigna_radiata%29.jpg/330px-Mung_beans_%28Vigna_radiata%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "urad-dal",
+  "name": "Urad Dal",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "মাটিমাহ",
+   "bn": "মাষকলাই",
+   "gu": "અડદ",
+   "hi": "उड़द दाल",
+   "kn": "ಉದ್ದು",
+   "ml": "ഉഴുന്ന്",
+   "mr": "उडीद डाळ",
+   "or": "ବିରି",
+   "pa": "ਉੜਦ",
+   "ta": "உளுந்து",
+   "te": "మినుములు"
+  },
+  "image": "urad-dal.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Black_gram.jpg/330px-Black_gram.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "masoor-dal",
+  "name": "Masoor Dal",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "মসুর ডাল",
+   "gu": "મસુર",
+   "hi": "मसूर दाल",
+   "kn": "ಮಸೂರ ಅವರೆ",
+   "mr": "मसूर डाळ",
+   "ta": "மைசூர்ப் பருப்பு"
+  },
+  "image": "masoor-dal.svg",
+  "photo": false
+ },
+ {
+  "id": "kabuli-chana",
+  "name": "Kabuli Chana",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "hi": "काबुली चना",
+   "mr": "काबुली चणे"
+  },
+  "image": "kabuli-chana.jpg",
+  "photo": true
+ },
+ {
+  "id": "rajma",
+  "name": "Rajma",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "রাজমা ডাল",
+   "hi": "राजमा",
+   "pa": "ਰਾਜਮਾਂਹ",
+   "ta": "ராச்மா",
+   "mr": "राजमा"
+  },
+  "image": "rajma.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Red_Rajma_BNC.jpg/330px-Red_Rajma_BNC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "lobia",
+  "name": "Lobia",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "বিউলির ডাল",
+   "gu": "ચોળા",
+   "hi": "लोबिया",
+   "ml": "വൻപയർ",
+   "pa": "ਲੋਬੀਆ",
+   "ta": "காராமணி",
+   "te": "అలసంద",
+   "mr": "चवळी"
+  },
+  "image": "lobia.svg",
+  "photo": false
+ },
+ {
+  "id": "matki",
+  "name": "Matki",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "gu": "મઠ",
+   "hi": "मोठ",
+   "kn": "ಮಡಿಕೆ ಕಾಳು",
+   "mr": "मटकी",
+   "pa": "ਮੋਠ"
+  },
+  "image": "matki.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Matki.JPG/330px-Matki.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "dry-peas",
+  "name": "Dry Peas",
+  "category": "Atta, Rice & Dal",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "মটরশুঁটি",
+   "gu": "વટાણા (વનસ્પતિ)",
+   "hi": "सूखी मटर",
+   "kn": "ಬಟಾಣಿ",
+   "ml": "പട്ടാണിപ്പയർ",
+   "mr": "वाटाणे",
+   "pa": "ਮਟਰ",
+   "ta": "பட்டாணி",
+   "te": "బఠానీ"
+  },
+  "image": "dry-peas.svg",
+  "photo": false
+ },
+ {
+  "id": "soya-chunks",
+  "name": "Soya Chunks",
+  "category": "Atta, Rice & Dal",
+  "unit": "200 g",
+  "loose": false,
+  "names": {
+   "bn": "বৈশিষ্ট্যযুক্ত উদ্ভিজ্জ প্রোটিন",
+   "hi": "सोया वड़ी",
+   "mr": "सोया वड्या"
+  },
+  "image": "soya-chunks.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Textured_vegetable_protein.jpg/330px-Textured_vegetable_protein.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "groundnut-oil",
+  "name": "Groundnut Oil",
+  "category": "Oil & Ghee",
+  "unit": "1 L",
+  "loose": true,
+  "names": {
+   "hi": "मूंगफली तेल",
+   "kn": "ಶೇಂಗಾ ಎಣ್ಣೆ",
+   "mr": "शेंगदाणा तेल",
+   "ta": "கடலையெண்ணெய்",
+   "te": "వేరుశనగ నూనె"
+  },
+  "image": "groundnut-oil.jpg",
+  "photo": true
+ },
+ {
+  "id": "sunflower-oil",
+  "name": "Sunflower Oil",
+  "category": "Oil & Ghee",
+  "unit": "1 L",
+  "loose": true,
+  "names": {
+   "kn": "ಸೂರ್ಯಕಾಂತಿ ಎಣ್ಣೆ",
+   "mr": "सूर्यफूल तेल",
+   "te": "పొద్దుతిరుగుడు నూనె",
+   "hi": "सूरजमुखी तेल"
+  },
+  "image": "sunflower-oil.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/OleicSunflowerOil.png/330px-OleicSunflowerOil.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "mustard-oil",
+  "name": "Mustard Oil",
+  "category": "Oil & Ghee",
+  "unit": "1 L",
+  "loose": true,
+  "names": {
+   "bn": "সর্ষের তেল",
+   "hi": "सरसों तेल",
+   "mr": "मोहरी तेल",
+   "te": "ఆవ నూనె"
+  },
+  "image": "mustard-oil.svg",
+  "photo": false
+ },
+ {
+  "id": "soybean-oil",
+  "name": "Soybean Oil",
+  "category": "Oil & Ghee",
+  "unit": "1 L",
+  "loose": true,
+  "names": {
+   "bn": "সয়াবিন তেল",
+   "hi": "सोयाबीन तेल",
+   "mr": "सोयाबीन तेल"
+  },
+  "image": "soybean-oil.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Soybean_Oil_%2810059657806%29.jpg/330px-Soybean_Oil_%2810059657806%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "coconut-oil",
+  "name": "Coconut Oil",
+  "category": "Oil & Ghee",
+  "unit": "500 ml",
+  "loose": true,
+  "names": {
+   "as": "নাৰিকল তেল",
+   "bn": "নারিকেল তেল",
+   "hi": "नारियल तेल",
+   "kn": "ಕೊಬ್ಬರಿ ಎಣ್ಣೆ",
+   "ml": "വെളിച്ചെണ്ണ",
+   "mr": "खोबरेल तेल",
+   "ta": "தேங்காய் எண்ணெய்",
+   "te": "కొబ్బరి నూనె"
+  },
+  "image": "coconut-oil.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Coconut_and_oil.jpg/330px-Coconut_and_oil.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "sesame-oil",
+  "name": "Sesame Oil",
+  "category": "Oil & Ghee",
+  "unit": "500 ml",
+  "loose": true,
+  "names": {
+   "hi": "तिल का तेल",
+   "kn": "ಎಳ್ಳೆಣ್ಣೆ",
+   "ml": "നല്ലെണ്ണ",
+   "mr": "तिळाचे तेल",
+   "ta": "நல்லெண்ணெய்",
+   "te": "నువ్వుల నూనె"
+  },
+  "image": "sesame-oil.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/SesameSeedOil.png/330px-SesameSeedOil.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "ghee",
+  "name": "Ghee",
+  "category": "Oil & Ghee",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "ঘিউ",
+   "bn": "ঘি",
+   "gu": "ઘી",
+   "hi": "घी",
+   "kn": "ತುಪ್ಪ",
+   "ml": "നെയ്യ്",
+   "mr": "तूप",
+   "pa": "ਘਿਉ",
+   "ta": "நெய்",
+   "te": "నెయ్యి"
+  },
+  "image": "ghee.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Food_Fair_%282025%29_11.jpg/330px-Food_Fair_%282025%29_11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "vanaspati",
+  "name": "Vanaspati",
+  "category": "Oil & Ghee",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "kn": "ವನಸ್ಪತಿ",
+   "te": "వనస్పతి నెయ్యి",
+   "hi": "वनस्पति घी",
+   "mr": "वनस्पती तूप"
+  },
+  "image": "vanaspati.svg",
+  "photo": false
+ },
+ {
+  "id": "salt",
+  "name": "Salt",
+  "category": "Masala & Salt",
+  "unit": "1 kg",
+  "loose": false,
+  "names": {
+   "as": "নিমখ",
+   "bn": "লবণ",
+   "gu": "મીઠું",
+   "hi": "नमक",
+   "kn": "ಉಪ್ಪು (ಖಾದ್ಯ)",
+   "ml": "ഉപ്പ്",
+   "mr": "मीठ",
+   "or": "ଲୁଣ",
+   "pa": "ਲੂਣ",
+   "ta": "உப்பு",
+   "te": "ఉప్పు"
+  },
+  "image": "salt.svg",
+  "photo": false
+ },
+ {
+  "id": "rock-salt-sendha-namak",
+  "name": "Rock Salt (Sendha Namak)",
+  "category": "Masala & Salt",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "হ্যালাইট",
+   "gu": "સિંધવ",
+   "hi": "सेंधा नमक",
+   "kn": "ಕಲ್ಲುಪ್ಪು",
+   "ml": "ഹാലൈറ്റ്",
+   "mr": "सैंधव मीठ",
+   "ta": "பாறை உப்பு",
+   "te": "రాతి ఉప్పు"
+  },
+  "image": "rock-salt-sendha-namak.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Halit_%28NaCl%29_-_Kopalnia_soli_Wieliczka%2C_Polska.jpg/330px-Halit_%28NaCl%29_-_Kopalnia_soli_Wieliczka%2C_Polska.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "black-salt",
+  "name": "Black Salt",
+  "category": "Masala & Salt",
+  "unit": "200 g",
+  "loose": true,
+  "names": {
+   "bn": "বিট লবণ",
+   "gu": "સંચળ",
+   "hi": "काला नमक",
+   "kn": "ಸೈಂಧವ ಲವಣ",
+   "pa": "ਕਾਲ਼ਾ ਨਮਕ",
+   "ta": "கருப்பு உப்பு",
+   "mr": "काळे मीठ"
+  },
+  "image": "black-salt.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Black_Salt_%28crystals%29.jpg/330px-Black_Salt_%28crystals%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "haldi-turmeric",
+  "name": "Haldi (Turmeric)",
+  "category": "Masala & Salt",
+  "unit": "200 g",
+  "loose": true,
+  "names": {
+   "as": "হালধি",
+   "bn": "হলুদ (মশলা)",
+   "gu": "હળદર",
+   "hi": "हल्दी",
+   "kn": "ಅರಿಸಿನ",
+   "ml": "മഞ്ഞൾ",
+   "mr": "हळद",
+   "or": "ହଳଦୀ",
+   "pa": "ਹਲਦੀ",
+   "ta": "மஞ்சள் (மூலிகை)",
+   "te": "పసుపు"
+  },
+  "image": "haldi-turmeric.jpg",
+  "photo": true
+ },
+ {
+  "id": "red-chilli-powder",
+  "name": "Red Chilli Powder",
+  "category": "Masala & Salt",
+  "unit": "200 g",
+  "loose": true,
+  "names": {
+   "mr": "लाल तिखट",
+   "ta": "மிளகாய்ப் பொடி",
+   "hi": "लाल मिर्च पाउडर"
+  },
+  "image": "red-chilli-powder.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/BolivianChilePowder2.JPG/330px-BolivianChilePowder2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "dried-red-chilli",
+  "name": "Dried Red Chilli",
+  "category": "Masala & Salt",
+  "unit": "200 g",
+  "loose": true,
+  "names": {
+   "as": "জলকীয়া",
+   "bn": "মরিচ",
+   "gu": "મરચું",
+   "hi": "सूखी लाल मिर्च",
+   "kn": "ಮೆಣಸಿನಕಾಯಿ",
+   "mr": "सुकी लाल मिरची",
+   "te": "మిరపకాయ"
+  },
+  "image": "dried-red-chilli.svg",
+  "photo": false
+ },
+ {
+  "id": "jeera-cumin",
+  "name": "Jeera (Cumin)",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "as": "জীৰা",
+   "bn": "জিরা",
+   "gu": "જીરું",
+   "hi": "जीरा",
+   "kn": "ಜೀರಿಗೆ",
+   "ml": "ജീരകം",
+   "mr": "जिरे",
+   "or": "ଜିରା",
+   "pa": "ਜੀਰਾ",
+   "ta": "சீரகம்",
+   "te": "జీలకర్ర"
+  },
+  "image": "jeera-cumin.jpg",
+  "photo": true
+ },
+ {
+  "id": "rai-mustard-seeds",
+  "name": "Rai (Mustard Seeds)",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "as": "সৰিয়হ গুটি",
+   "bn": "সরিষা দানা",
+   "pa": "ਸਰ੍ਹੋਂ ਦਾ ਬੀਜ",
+   "ta": "கடுகு",
+   "hi": "राई",
+   "mr": "मोहरी"
+  },
+  "image": "rai-mustard-seeds.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Mustard.png/330px-Mustard.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "dhaniya-coriander-seeds",
+  "name": "Dhaniya (Coriander Seeds)",
+  "category": "Masala & Salt",
+  "unit": "200 g",
+  "loose": true,
+  "names": {
+   "as": "ধনিয়া",
+   "bn": "ধনে",
+   "gu": "કોથમીર",
+   "hi": "साबुत धनिया",
+   "kn": "ಕೊತ್ತುಂಬರಿ",
+   "ml": "മല്ലി",
+   "mr": "धणे",
+   "or": "ଧଣିଆ",
+   "pa": "ਧਨੀਆ",
+   "ta": "கொத்தமல்லி",
+   "te": "ధనియాలు"
+  },
+  "image": "dhaniya-coriander-seeds.jpg",
+  "photo": true
+ },
+ {
+  "id": "garam-masala",
+  "name": "Garam Masala",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "as": "গৰম মছলা",
+   "bn": "গরম মসলা",
+   "gu": "ગરમ મસાલો",
+   "hi": "गरम मसाला",
+   "kn": "ಗರಂ ಮಸಾಲಾ",
+   "ml": "ഗരം മസാല",
+   "mr": "गरम मसाला",
+   "pa": "ਗਰਮ ਮਸਾਲਾ",
+   "ta": "கரம் மசாலா",
+   "te": "గరం మసాలా"
+  },
+  "image": "garam-masala.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Garammasalaphoto.jpg/330px-Garammasalaphoto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "black-pepper",
+  "name": "Black Pepper",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "bn": "গোল মরিচ",
+   "gu": "કાળા મરી",
+   "hi": "काली मिर्च",
+   "kn": "ಕರಿಮೆಣಸು",
+   "ml": "കുരുമുളക്",
+   "mr": "काळी मिरी",
+   "or": "ଗୋଲ ମରିଚ",
+   "pa": "ਕਾਲੀ ਮਿਰਚ",
+   "ta": "மிளகு",
+   "te": "నల్ల మిరియాలు"
+  },
+  "image": "black-pepper.svg",
+  "photo": false
+ },
+ {
+  "id": "cardamom",
+  "name": "Cardamom",
+  "category": "Masala & Salt",
+  "unit": "50 g",
+  "loose": true,
+  "names": {
+   "bn": "এলাচ",
+   "gu": "ઇલાયચી",
+   "hi": "इलायची",
+   "ml": "ഏലക്ക",
+   "mr": "वेलची",
+   "pa": "ਇਲਾਇਚੀ",
+   "ta": "ஏலம் (தாவரம்)",
+   "te": "ఏలకులు"
+  },
+  "image": "cardamom.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg/330px-02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "clove",
+  "name": "Clove",
+  "category": "Masala & Salt",
+  "unit": "50 g",
+  "loose": true,
+  "names": {
+   "as": "লং",
+   "bn": "লবঙ্গ",
+   "gu": "લવિંગ",
+   "hi": "लौंग",
+   "kn": "ಲವಂಗ",
+   "ml": "ഗ്രാമ്പൂ",
+   "mr": "लवंग",
+   "or": "ଲବଙ୍ଗ",
+   "pa": "ਲੌਂਗ",
+   "ta": "கிராம்பு",
+   "te": "లవంగము"
+  },
+  "image": "clove.svg",
+  "photo": false
+ },
+ {
+  "id": "cinnamon",
+  "name": "Cinnamon",
+  "category": "Masala & Salt",
+  "unit": "50 g",
+  "loose": true,
+  "names": {
+   "bn": "দারুচিনি",
+   "gu": "તજ",
+   "hi": "दालचीनी",
+   "kn": "ದಾಲ್ಚಿನ್ನಿ",
+   "ml": "കറുവപ്പട്ട",
+   "mr": "दालचिनी",
+   "pa": "ਦਾਲਚੀਨੀ",
+   "ta": "இலவங்கப்பட்டை",
+   "te": "దాల్చిన చెక్క"
+  },
+  "image": "cinnamon.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cinnamomum_verum_spices.jpg/330px-Cinnamomum_verum_spices.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "bay-leaf",
+  "name": "Bay Leaf",
+  "category": "Masala & Salt",
+  "unit": "50 g",
+  "loose": true,
+  "names": {
+   "hi": "तेज पत्ता",
+   "kn": "ಲವಂಗದ ಎಲೆ",
+   "mr": "तमालपत्र"
+  },
+  "image": "bay-leaf.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Bay_Leaves.JPG/330px-Bay_Leaves.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "fennel-saunf",
+  "name": "Fennel (Saunf)",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "as": "গুৱামৰি",
+   "bn": "মৌরি",
+   "gu": "વરિયાળી",
+   "hi": "सौंफ",
+   "kn": "ಸೊಂಪು",
+   "ml": "പെരുംജീരകം",
+   "mr": "बडीशेप",
+   "pa": "ਸੌਂਫ",
+   "ta": "பெருஞ்சீரகம்",
+   "te": "సోంపు"
+  },
+  "image": "fennel-saunf.svg",
+  "photo": false
+ },
+ {
+  "id": "fenugreek-methi-seeds",
+  "name": "Fenugreek (Methi Seeds)",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "as": "মেথি",
+   "bn": "মেথি",
+   "gu": "મેથી",
+   "hi": "मेथी दाना",
+   "kn": "ಮೆಂತೆ",
+   "ml": "ഉലുവ",
+   "mr": "मेथी दाणे",
+   "or": "ମେଥି",
+   "pa": "ਮੇਥੀ",
+   "ta": "வெந்தயம்",
+   "te": "మెంతులు"
+  },
+  "image": "fenugreek-methi-seeds.svg",
+  "photo": false
+ },
+ {
+  "id": "ajwain",
+  "name": "Ajwain",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "as": "যনি",
+   "bn": "জোয়ান (উদ্ভিদ)",
+   "gu": "અજમો",
+   "hi": "अजवाइन",
+   "kn": "ಅಜವಾನ",
+   "ml": "അയമോദകം",
+   "mr": "ओवा",
+   "ta": "ஓமம்",
+   "te": "వాము"
+  },
+  "image": "ajwain.svg",
+  "photo": false
+ },
+ {
+  "id": "asafoetida-hing",
+  "name": "Asafoetida (Hing)",
+  "category": "Masala & Salt",
+  "unit": "50 g",
+  "loose": false,
+  "names": {
+   "ml": "കായം",
+   "mr": "हिंग",
+   "pa": "ਹਿੰਗ",
+   "te": "ఇంగువ",
+   "hi": "हींग"
+  },
+  "image": "asafoetida-hing.svg",
+  "photo": false
+ },
+ {
+  "id": "sesame-seeds",
+  "name": "Sesame Seeds",
+  "category": "Masala & Salt",
+  "unit": "200 g",
+  "loose": true,
+  "names": {
+   "as": "তিল",
+   "bn": "তিল",
+   "gu": "તલ",
+   "hi": "तिल",
+   "kn": "ಎಳ್ಳು",
+   "ml": "എള്ള്",
+   "mr": "तीळ",
+   "pa": "ਤਿਲ",
+   "ta": "எள்",
+   "te": "నువ్వులు"
+  },
+  "image": "sesame-seeds.svg",
+  "photo": false
+ },
+ {
+  "id": "poppy-seeds",
+  "name": "Poppy Seeds",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "bn": "পোস্ত",
+   "ml": "കശകശ",
+   "mr": "खसखस",
+   "pa": "ਖਸਖਸ",
+   "hi": "खसखस"
+  },
+  "image": "poppy-seeds.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Poppy_seeds.jpg/330px-Poppy_seeds.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "dry-ginger-sonth",
+  "name": "Dry Ginger (Sonth)",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "as": "আদা",
+   "bn": "আদা",
+   "gu": "આદુનો છોડ",
+   "hi": "सोंठ",
+   "kn": "ಶುಂಠಿ",
+   "ml": "ഇഞ്ചി",
+   "mr": "सुंठ",
+   "or": "ଅଦା",
+   "pa": "ਅਦਰਕ",
+   "ta": "இஞ்சி",
+   "te": "అల్లం"
+  },
+  "image": "dry-ginger-sonth.svg",
+  "photo": false
+ },
+ {
+  "id": "amchur",
+  "name": "Amchur",
+  "category": "Masala & Salt",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "bn": "আমচুর",
+   "hi": "अमचूर",
+   "mr": "आमचूर"
+  },
+  "image": "amchur.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Dried_Mango_Slices.JPG/330px-Dried_Mango_Slices.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "tamarind",
+  "name": "Tamarind",
+  "category": "Masala & Salt",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "তেঁতুল",
+   "gu": "ખાટી આમલી",
+   "hi": "इमली",
+   "kn": "ಹುಣಸೆ",
+   "ml": "പുളി (മരം)",
+   "mr": "चिंच",
+   "or": "ତେନ୍ତୁଳି",
+   "pa": "ਇਮਲੀ",
+   "ta": "புளி (மரம்)",
+   "te": "చింత"
+  },
+  "image": "tamarind.svg",
+  "photo": false
+ },
+ {
+  "id": "kokum",
+  "name": "Kokum",
+  "category": "Masala & Salt",
+  "unit": "200 g",
+  "loose": true,
+  "names": {
+   "gu": "કોકમ",
+   "hi": "कोकम",
+   "kn": "ಮುರುಗಲ ಹಣ್ಣು",
+   "ml": "കോകം",
+   "mr": "कोकम",
+   "pa": "ਗਾਰਸੀਨੀਆ ਇੰਡੀਕਾ",
+   "ta": "முருகல்"
+  },
+  "image": "kokum.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Garcinia_indica_-_fruits%2C_seeds%2C_pulp_and_rinds.jpg/330px-Garcinia_indica_-_fruits%2C_seeds%2C_pulp_and_rinds.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "pickle",
+  "name": "Pickle",
+  "category": "Masala & Salt",
+  "unit": "500 g",
+  "loose": false,
+  "names": {
+   "as": "দক্ষিণ এছিয়ান আচাৰ",
+   "bn": "দেশী আচার",
+   "gu": "અથાણું",
+   "hi": "अचार",
+   "kn": "ಉಪ್ಪಿನ ಕಾಯಿ",
+   "ml": "അച്ചാർ",
+   "mr": "लोणचे",
+   "ta": "ஊறுகாய்",
+   "te": "ఊరగాయ"
+  },
+  "image": "pickle.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Chilli_pickle_in_a_plate_2.jpg/330px-Chilli_pickle_in_a_plate_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "papad",
+  "name": "Papad",
+  "category": "Masala & Salt",
+  "unit": "200 g",
+  "loose": false,
+  "names": {
+   "as": "পাপড়",
+   "bn": "পাঁপড়",
+   "gu": "પાપડ",
+   "hi": "पापड़",
+   "kn": "ಹಪ್ಪಳ",
+   "ml": "പപ്പടം",
+   "mr": "पापड",
+   "or": "ପାମ୍ପଡ଼",
+   "ta": "அப்பளம்",
+   "te": "అప్పడం"
+  },
+  "image": "papad.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Roasted_Papad_-_Howrah_2013-11-02_4068.jpg/330px-Roasted_Papad_-_Howrah_2013-11-02_4068.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "tomato-ketchup",
+  "name": "Tomato Ketchup",
+  "category": "Masala & Salt",
+  "unit": "500 g",
+  "loose": false,
+  "names": {
+   "hi": "टोमैटो केचप",
+   "kn": "ಕೆಚಪ್",
+   "ta": "கெட்ச்அப்",
+   "mr": "टोमॅटो केचप"
+  },
+  "image": "tomato-ketchup.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ketchup_20160918_181342_%28cropped%29.jpg/330px-Ketchup_20160918_181342_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "vinegar",
+  "name": "Vinegar",
+  "category": "Masala & Salt",
+  "unit": "500 ml",
+  "loose": false,
+  "names": {
+   "bn": "ছিরকা",
+   "hi": "सिरका",
+   "kn": "ವಿನಿಗರ್",
+   "ml": "വിനാഗിരി",
+   "pa": "ਸਿਰਕਾ",
+   "ta": "புளிங்காடி",
+   "mr": "व्हिनेगर"
+  },
+  "image": "vinegar.svg",
+  "photo": false
+ },
+ {
+  "id": "soy-sauce",
+  "name": "Soy Sauce",
+  "category": "Masala & Salt",
+  "unit": "200 ml",
+  "loose": false,
+  "names": {
+   "hi": "सोया सॉस",
+   "ta": "சோயா சுவைச்சாறு",
+   "mr": "सोया सॉस"
+  },
+  "image": "soy-sauce.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Soy_sauce_2.jpg/330px-Soy_sauce_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "sugar",
+  "name": "Sugar",
+  "category": "Sugar & Tea",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "চেনি",
+   "bn": "চিনি",
+   "gu": "ખાંડ",
+   "hi": "चीनी",
+   "kn": "ಸಕ್ಕರೆ",
+   "ml": "പഞ്ചസാര",
+   "mr": "साखर",
+   "or": "ଚିନି",
+   "pa": "ਖੰਡ",
+   "ta": "சீனி",
+   "te": "పంచదార"
+  },
+  "image": "sugar.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Sucre_blanc_cassonade_complet_rapadura.jpg/330px-Sucre_blanc_cassonade_complet_rapadura.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "gud-jaggery",
+  "name": "Gud (Jaggery)",
+  "category": "Sugar & Tea",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "গুড়",
+   "bn": "গুড়",
+   "gu": "ગોળ",
+   "hi": "गुड़",
+   "kn": "ಬೆಲ್ಲ",
+   "ml": "ശർക്കര",
+   "mr": "गूळ",
+   "pa": "ਗੁੜ",
+   "ta": "வெல்லம்",
+   "te": "బెల్లం"
+  },
+  "image": "gud-jaggery.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Sa-indian-gud.jpg/330px-Sa-indian-gud.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "mishri-rock-candy",
+  "name": "Mishri (Rock Candy)",
+  "category": "Sugar & Tea",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "as": "ৰক কেণ্ডি",
+   "bn": "মিছরি",
+   "hi": "मिश्री",
+   "ml": "കൽക്കണ്ടം",
+   "te": "పటిక బెల్లం",
+   "mr": "खडीसाखर"
+  },
+  "image": "mishri-rock-candy.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rock-Candy-Sticks.jpg/330px-Rock-Candy-Sticks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "honey",
+  "name": "Honey",
+  "category": "Sugar & Tea",
+  "unit": "250 g",
+  "loose": false,
+  "names": {
+   "bn": "মধু",
+   "hi": "शहद",
+   "kn": "ಜೇನು",
+   "ml": "തേൻ",
+   "mr": "मध",
+   "or": "ମହୁ",
+   "pa": "ਸ਼ਹਿਦ",
+   "ta": "தேன்",
+   "te": "తేనె"
+  },
+  "image": "honey.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/330px-Runny_hunny.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "tea",
+  "name": "Tea",
+  "category": "Sugar & Tea",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "as": "ৰঙা চাহ",
+   "bn": "কালো চা",
+   "gu": "કાળી ચા",
+   "hi": "चाय पत्ती",
+   "kn": "ಕಪ್ಪು ಚಹಾ",
+   "pa": "ਬਲੈਕ ਟੀ",
+   "ta": "பிளாக் டீ",
+   "mr": "चहा पावडर"
+  },
+  "image": "tea.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Cup_of_black_tea.JPG/330px-Cup_of_black_tea.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "green-tea-leaves",
+  "name": "Green Tea Leaves",
+  "category": "Sugar & Tea",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "as": "গ্ৰীণ টী",
+   "hi": "ग्रीन टी",
+   "ml": "ഗ്രീൻ ടീ",
+   "mr": "ग्रीन टी",
+   "or": "ଗ୍ରୀନ ଟି",
+   "pa": "ਹਰੀ ਚਾਹ (ਗਰੀਨ ਟੀ)",
+   "ta": "பசும் தேநீர்",
+   "te": "గ్రీన్ టీ"
+  },
+  "image": "green-tea-leaves.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Green_tea_3_appearances.jpg/330px-Green_tea_3_appearances.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "coffee",
+  "name": "Coffee",
+  "category": "Sugar & Tea",
+  "unit": "100 g",
+  "loose": false,
+  "names": {
+   "hi": "कॉफी",
+   "mr": "कॉफी"
+  },
+  "image": "coffee.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Instant_coffee.jpg/330px-Instant_coffee.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "moongfali-peanuts",
+  "name": "Moongfali (Peanuts)",
+  "category": "Dry Fruits",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "চীনাবাদাম",
+   "hi": "मूंगफली",
+   "kn": "ಕಡಲೇಕಾಯಿ",
+   "ml": "നിലക്കടല",
+   "mr": "शेंगदाणे",
+   "pa": "ਮੂੰਗਫਲੀ",
+   "ta": "நிலக்கடலை",
+   "te": "వేరుశనగ"
+  },
+  "image": "moongfali-peanuts.jpg",
+  "photo": true
+ },
+ {
+  "id": "cashew",
+  "name": "Cashew",
+  "category": "Dry Fruits",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "bn": "কাজু বাদাম",
+   "gu": "કાજુ",
+   "hi": "काजू",
+   "kn": "ಗೋಡಂಬಿ",
+   "ml": "കശുമാവ്",
+   "mr": "काजू",
+   "or": "କାଜୁ",
+   "pa": "ਕਾਜੂ",
+   "ta": "முந்திரி",
+   "te": "జీడి"
+  },
+  "image": "cashew.svg",
+  "photo": false
+ },
+ {
+  "id": "almonds",
+  "name": "Almonds",
+  "category": "Dry Fruits",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "gu": "બદામ",
+   "hi": "बादाम",
+   "kn": "ಬಾದಾಮಿ (ಪದಾರ್ಥ)",
+   "ml": "ബദാം",
+   "mr": "बदाम",
+   "pa": "ਬਦਾਮ",
+   "ta": "வாதுமை",
+   "te": "బాదం"
+  },
+  "image": "almonds.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg/330px-Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "raisins",
+  "name": "Raisins",
+  "category": "Dry Fruits",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "bn": "কিশমিশ",
+   "hi": "किशमिश",
+   "kn": "ಒಣದ್ರಾಕ್ಷಿ",
+   "mr": "मनुका",
+   "pa": "ਮੁਨੱਕਾ",
+   "ta": "உலர்திராட்சை",
+   "te": "ఎండుద్రాక్ష"
+  },
+  "image": "raisins.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Raisins_01.jpg/330px-Raisins_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "dates",
+  "name": "Dates",
+  "category": "Dry Fruits",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "খেজুর",
+   "hi": "खजूर",
+   "kn": "ಖರ್ಜೂರದ ಮರ",
+   "ml": "ഈന്തപ്പന",
+   "mr": "खजूर",
+   "pa": "ਖਜੂਰ",
+   "ta": "பேரீச்சை",
+   "te": "ఖర్జూరం"
+  },
+  "image": "dates.svg",
+  "photo": false
+ },
+ {
+  "id": "walnut",
+  "name": "Walnut",
+  "category": "Dry Fruits",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "bn": "আখরোট",
+   "hi": "अखरोट",
+   "kn": "ಅಖ್ರೋಟ್",
+   "ml": "വാൽനട്ട്",
+   "mr": "अक्रोड",
+   "pa": "ਅਖਰੋਟ (ਬੀਜ)",
+   "ta": "வாதுமைக் கொட்டை",
+   "te": "అక్రోటుకాయ"
+  },
+  "image": "walnut.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Walnuts_-_whole_and_open_with_halved_kernel.jpg/330px-Walnuts_-_whole_and_open_with_halved_kernel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "pistachio",
+  "name": "Pistachio",
+  "category": "Dry Fruits",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "bn": "পেস্তা বাদাম",
+   "gu": "પિસ્તા",
+   "hi": "पिस्ता",
+   "kn": "ಪಿಸ್ತಾ",
+   "ml": "പിസ്താശി",
+   "ta": "பசுங்கொட்டை",
+   "mr": "पिस्ता"
+  },
+  "image": "pistachio.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Pistachio_vera.jpg/330px-Pistachio_vera.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "dried-fig",
+  "name": "Dried Fig",
+  "category": "Dry Fruits",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "as": "ডিমৰু",
+   "bn": "আঞ্জির",
+   "gu": "અંજીર",
+   "hi": "अंजीर",
+   "kn": "ಅಂಜೂರ",
+   "ml": "ശീമയത്തി",
+   "mr": "अंजीर",
+   "pa": "ਅੰਜੀਰ",
+   "ta": "அத்தி (தாவரம்)",
+   "te": "అంజూరం"
+  },
+  "image": "dried-fig.svg",
+  "photo": false
+ },
+ {
+  "id": "dry-coconut",
+  "name": "Dry Coconut",
+  "category": "Dry Fruits",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "hi": "सूखा नारियल",
+   "ml": "കൊപ്ര",
+   "ta": "கொப்பரை",
+   "mr": "सुके खोबरे"
+  },
+  "image": "dry-coconut.svg",
+  "photo": false
+ },
+ {
+  "id": "makhana",
+  "name": "Makhana",
+  "category": "Dry Fruits",
+  "unit": "100 g",
+  "loose": true,
+  "names": {
+   "bn": "মাখনা",
+   "hi": "मखाना",
+   "kn": "ಜೇವಾರ",
+   "pa": "ਮਖਾਣਾ",
+   "ta": "அல்லி விதைகள்",
+   "te": "పూల్ మఖానా",
+   "mr": "मखाणा"
+  },
+  "image": "makhana.svg",
+  "photo": false
+ },
+ {
+  "id": "milk",
+  "name": "Milk",
+  "category": "Dairy",
+  "unit": "1 L",
+  "loose": true,
+  "names": {
+   "as": "গাখীৰ",
+   "bn": "দুধ",
+   "gu": "દૂધ",
+   "hi": "दूध",
+   "kn": "ಹಾಲು",
+   "ml": "പാൽ",
+   "mr": "दूध",
+   "or": "କ୍ଷୀର",
+   "pa": "ਦੁੱਧ",
+   "ta": "பால் (பானம்)",
+   "te": "పాలు"
+  },
+  "image": "milk.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glass_of_Milk_%2833657535532%29.jpg/330px-Glass_of_Milk_%2833657535532%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "curd-dahi",
+  "name": "Curd (Dahi)",
+  "category": "Dairy",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "as": "দহি (দৈ)",
+   "bn": "দেশী দই",
+   "hi": "दही",
+   "kn": "ಮೊಸರು (ಭಾರತ)",
+   "ml": "തൈര്",
+   "mr": "दही",
+   "pa": "ਦਹੀਂ (ਦਹੀਂ)",
+   "ta": "தயிர்"
+  },
+  "image": "curd-dahi.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Curd_in_a_traditional_Manipuri_earthen_pot.JPG/330px-Curd_in_a_traditional_Manipuri_earthen_pot.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "paneer",
+  "name": "Paneer",
+  "category": "Dairy",
+  "unit": "200 g",
+  "loose": true,
+  "names": {
+   "bn": "পনির (দক্ষিণ এশিয়া)",
+   "gu": "પનીર",
+   "hi": "पनीर",
+   "kn": "ಪನೀರ್",
+   "ml": "പനീർ",
+   "mr": "पनीर",
+   "pa": "ਪਨੀਰ",
+   "te": "పనీర్"
+  },
+  "image": "paneer.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Panir_Paneer_Indian_cheese_fresh.jpg/330px-Panir_Paneer_Indian_cheese_fresh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "butter",
+  "name": "Butter",
+  "category": "Dairy",
+  "unit": "100 g",
+  "loose": false,
+  "names": {
+   "bn": "মাখন",
+   "gu": "માખણ",
+   "hi": "मक्खन",
+   "kn": "ಬೆಣ್ಣೆ",
+   "ml": "വെണ്ണ",
+   "mr": "लोणी (बटर)",
+   "pa": "ਮੱਖਣ",
+   "ta": "வெண்ணெய்",
+   "te": "వెన్న"
+  },
+  "image": "butter.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%C5%A0v%C3%A9dsk%C3%BD_kol%C3%A1%C4%8D_naruby_904_%28cropped%29.JPG/330px-%C5%A0v%C3%A9dsk%C3%BD_kol%C3%A1%C4%8D_naruby_904_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "cheese",
+  "name": "Cheese",
+  "category": "Dairy",
+  "unit": "200 g",
+  "loose": false,
+  "names": {
+   "as": "পনীৰ",
+   "bn": "পনির",
+   "gu": "ચીઝ",
+   "hi": "चीज़",
+   "kn": "ಗಿಣ್ಣು",
+   "ml": "പാൽക്കട്ടി",
+   "mr": "चीज",
+   "ta": "பாலாடைக்கட்டி",
+   "te": "చీజ్"
+  },
+  "image": "cheese.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/International_cheese_platters.jpg/330px-International_cheese_platters.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "buttermilk-chaas",
+  "name": "Buttermilk (Chaas)",
+  "category": "Dairy",
+  "unit": "500 ml",
+  "loose": false,
+  "names": {
+   "as": "মাখন",
+   "gu": "છાશ",
+   "hi": "छाछ",
+   "kn": "ಮಜ್ಜಿಗೆ",
+   "ml": "മോര്",
+   "mr": "ताक",
+   "pa": "ਛਾਛ",
+   "ta": "மோர்",
+   "te": "మజ్జిగ"
+  },
+  "image": "buttermilk-chaas.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Buttermilk-%28right%29-and-Milk-%28left%29.jpg/330px-Buttermilk-%28right%29-and-Milk-%28left%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "lassi",
+  "name": "Lassi",
+  "category": "Dairy",
+  "unit": "200 ml",
+  "loose": false,
+  "names": {
+   "as": "লচ্চি",
+   "bn": "লাচ্ছি",
+   "hi": "लस्सी",
+   "kn": "ಲಸ್ಸಿ",
+   "ml": "ലസ്സി",
+   "mr": "लस्सी",
+   "or": "ଲସି",
+   "pa": "ਲੱਸੀ",
+   "ta": "லஸ்ஸி",
+   "te": "లస్సీ"
+  },
+  "image": "lassi.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Salt_lassi.jpg/330px-Salt_lassi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "shrikhand",
+  "name": "Shrikhand",
+  "category": "Dairy",
+  "unit": "250 g",
+  "loose": false,
+  "names": {
+   "bn": "শ্রীখণ্ড (মিষ্টান্ন)",
+   "gu": "શ્રીખંડ",
+   "hi": "श्रीखंड",
+   "mr": "श्रीखंड",
+   "pa": "ਸ਼੍ਰੀ ਖੰਡ",
+   "ta": "சிறீகந்த்"
+  },
+  "image": "shrikhand.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Shrikhand_london_kastoori.jpg/330px-Shrikhand_london_kastoori.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "condensed-milk",
+  "name": "Condensed Milk",
+  "category": "Dairy",
+  "unit": "400 g",
+  "loose": false,
+  "names": {
+   "bn": "ঘন দুধ",
+   "kn": "ಕಂಡೆನ್ಸ್ಡ್ ಮಿಲ್ಕ್",
+   "hi": "कंडेंस्ड मिल्क",
+   "mr": "कंडेन्स्ड मिल्क"
+  },
+  "image": "condensed-milk.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/2016-03-26-Gezuckerte_Kondensmilch-4699.jpg/330px-2016-03-26-Gezuckerte_Kondensmilch-4699.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "milk-powder",
+  "name": "Milk Powder",
+  "category": "Dairy",
+  "unit": "500 g",
+  "loose": false,
+  "names": {
+   "as": "কৃত্ৰিম গাখীৰ",
+   "hi": "दूध पाउडर",
+   "mr": "दूध पावडर"
+  },
+  "image": "milk-powder.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Milk_powder_cropped.jpg/330px-Milk_powder_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "eggs-12",
+  "name": "Eggs (12)",
+  "category": "Dairy",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "ডিম (খাদ্য)",
+   "hi": "अंडे",
+   "mr": "अंडी",
+   "pa": "ਆਂਡੇ ਭੋਜਨ ਦੇ ਰੂਪ ਵਿੱਚ",
+   "ta": "முட்டைகள் உள்ள உணவு"
+  },
+  "image": "eggs-12.svg",
+  "photo": false
+ },
+ {
+  "id": "bread",
+  "name": "Bread",
+  "category": "Dairy",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "ब्रेड",
+   "mr": "ब्रेड"
+  },
+  "image": "bread.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Fresh_made_bread_05.jpg/330px-Fresh_made_bread_05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "pav",
+  "name": "Pav",
+  "category": "Dairy",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "पाव",
+   "mr": "पाव"
+  },
+  "image": "pav.svg",
+  "photo": false
+ },
+ {
+  "id": "biscuits",
+  "name": "Biscuits",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "বিস্কুট",
+   "hi": "बिस्कुट",
+   "ta": "மாச்சில்லு",
+   "mr": "बिस्किट"
+  },
+  "image": "biscuits.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bourbon_and_Custard_Cream.jpeg/330px-Bourbon_and_Custard_Cream.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "cream-biscuits",
+  "name": "Cream Biscuits",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "क्रीम बिस्कुट",
+   "mr": "क्रीम बिस्किट"
+  },
+  "image": "cream-biscuits.svg",
+  "photo": false
+ },
+ {
+  "id": "toast-rusk",
+  "name": "Toast (Rusk)",
+  "category": "Biscuits & Snacks",
+  "unit": "200 g",
+  "loose": false,
+  "names": {
+   "hi": "टोस्ट",
+   "mr": "टोस्ट"
+  },
+  "image": "toast-rusk.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Zwieback-1.jpg/330px-Zwieback-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "khari",
+  "name": "Khari",
+  "category": "Biscuits & Snacks",
+  "unit": "200 g",
+  "loose": false,
+  "names": {
+   "hi": "खारी",
+   "mr": "खारी"
+  },
+  "image": "khari.svg",
+  "photo": false
+ },
+ {
+  "id": "cake",
+  "name": "Cake",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "কাপকেক",
+   "gu": "કપકેક",
+   "hi": "केक",
+   "kn": "ಕಪ್‍ಕೇಕ್",
+   "mr": "केक"
+  },
+  "image": "cake.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Cupcakes%2C_chocolate_and_strawberry_flavour.jpg/330px-Cupcakes%2C_chocolate_and_strawberry_flavour.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "namkeen",
+  "name": "Namkeen",
+  "category": "Biscuits & Snacks",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "hi": "नमकीन",
+   "mr": "फरसाण"
+  },
+  "image": "namkeen.svg",
+  "photo": false
+ },
+ {
+  "id": "bhujia-sev",
+  "name": "Bhujia Sev",
+  "category": "Biscuits & Snacks",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "ঝুরি ভাজা",
+   "gu": "સેવ",
+   "kn": "ಸೇವ್",
+   "hi": "भुजिया सेव",
+   "mr": "शेव"
+  },
+  "image": "bhujia-sev.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Sev_2013-12-01_16-57.jpg/330px-Sev_2013-12-01_16-57.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "chivda",
+  "name": "Chivda",
+  "category": "Biscuits & Snacks",
+  "unit": "500 g",
+  "loose": true,
+  "names": {
+   "bn": "চানাচুর",
+   "gu": "ચેવડો",
+   "hi": "चिवड़ा",
+   "ml": "മിക്സ്ചർ",
+   "mr": "चिवडा",
+   "ta": "பம்பாய் கலவை"
+  },
+  "image": "chivda.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Bombaymix.jpg/330px-Bombaymix.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "chakli",
+  "name": "Chakli",
+  "category": "Biscuits & Snacks",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "bn": "চকলি",
+   "gu": "ચકરી",
+   "hi": "चकली",
+   "kn": "ಚಕ್ಕುಲಿ",
+   "mr": "चकली",
+   "pa": "ਚਕਲੀ",
+   "te": "జంతిక"
+  },
+  "image": "chakli.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chakli_in_a_bowl.jpg/330px-Chakli_in_a_bowl.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "potato-chips",
+  "name": "Potato Chips",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "আলুর চিপস",
+   "hi": "आलू चिप्स",
+   "kn": "ಆಲೂಗೆಡ್ಡೆ ಚಿಪ್ಸ್",
+   "mr": "बटाटा वेफर्स"
+  },
+  "image": "potato-chips.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Potato-Chips.jpg/330px-Potato-Chips.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "noodles",
+  "name": "Noodles",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "চটজলদি নুডলস",
+   "hi": "नूडल्स",
+   "mr": "नूडल्स"
+  },
+  "image": "noodles.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Mama_instant_noodle_block.jpg/330px-Mama_instant_noodle_block.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "pasta",
+  "name": "Pasta",
+  "category": "Biscuits & Snacks",
+  "unit": "500 g",
+  "loose": false,
+  "names": {
+   "bn": "পাস্তা",
+   "gu": "પાસ્તા",
+   "hi": "पास्ता",
+   "kn": "ಪಾಸ್ತಾ",
+   "pa": "ਪਾਸਤਾ",
+   "mr": "पास्ता"
+  },
+  "image": "pasta.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg/330px-%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "popcorn",
+  "name": "Popcorn",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "পপকর্ন",
+   "kn": "ಪಾಪ್ಕಾರ್ನ್",
+   "ml": "പോപ്‌കോൺ",
+   "mr": "पॉपकॉर्न",
+   "ta": "சோளப்பொரி",
+   "te": "పాప్ కార్న్",
+   "hi": "पॉपकॉर्न"
+  },
+  "image": "popcorn.svg",
+  "photo": false
+ },
+ {
+  "id": "cornflakes",
+  "name": "Cornflakes",
+  "category": "Biscuits & Snacks",
+  "unit": "500 g",
+  "loose": false,
+  "names": {
+   "ta": "சோள அவல்",
+   "hi": "कॉर्नफ्लेक्स",
+   "mr": "कॉर्नफ्लेक्स"
+  },
+  "image": "cornflakes.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Kellogg%27s_Corn_Flakes%2C_with_milk.jpg/330px-Kellogg%27s_Corn_Flakes%2C_with_milk.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "jam",
+  "name": "Jam",
+  "category": "Biscuits & Snacks",
+  "unit": "500 g",
+  "loose": false,
+  "names": {
+   "hi": "जैम",
+   "mr": "जॅम"
+  },
+  "image": "jam.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Fruits_jam_variants.jpg/330px-Fruits_jam_variants.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "chocolate",
+  "name": "Chocolate",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "चॉकलेट",
+   "mr": "चॉकलेट"
+  },
+  "image": "chocolate.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Green_and_Black%27s_dark_chocolate_bar_2.jpg/330px-Green_and_Black%27s_dark_chocolate_bar_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "toffee",
+  "name": "Toffee",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "ta": "டோஃபி",
+   "hi": "टॉफी",
+   "mr": "गोळ्या (टॉफी)"
+  },
+  "image": "toffee.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Thorntonstoffee.jpg/330px-Thorntonstoffee.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "lollipop",
+  "name": "Lollipop",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "ললিপপ",
+   "hi": "लॉलीपॉप",
+   "mr": "लॉलीपॉप"
+  },
+  "image": "lollipop.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Farbenfrohe_Lollipops%2C_Austria.jpg/330px-Farbenfrohe_Lollipops%2C_Austria.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "chewing-gum",
+  "name": "Chewing Gum",
+  "category": "Biscuits & Snacks",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "চ্যুইং গাম",
+   "hi": "च्युइंग गम",
+   "ml": "ച്യൂയിങ് ഗം",
+   "te": "చూయింగ్ గమ్",
+   "mr": "च्युइंग गम"
+  },
+  "image": "chewing-gum.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Chewing_gum_stick.jpg/330px-Chewing_gum_stick.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "chikki",
+  "name": "Chikki",
+  "category": "Biscuits & Snacks",
+  "unit": "250 g",
+  "loose": false,
+  "names": {
+   "bn": "গুড়-বাদাম",
+   "hi": "चिक्की",
+   "kn": "ಚಿಕ್ಕಿ",
+   "ml": "കപ്പലണ്ടി മിഠായി",
+   "mr": "चिक्की",
+   "ta": "கடலை மிட்டாய்",
+   "te": "చిక్కీ"
+  },
+  "image": "chikki.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Peanut_Chikki.JPG/330px-Peanut_Chikki.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "soan-papdi",
+  "name": "Soan Papdi",
+  "category": "Biscuits & Snacks",
+  "unit": "500 g",
+  "loose": false,
+  "names": {
+   "bn": "শনপাপড়ি",
+   "hi": "सोन पापड़ी",
+   "kn": "ಸೋನ್ ಪಾಪಡಿ",
+   "mr": "सोन पापडी",
+   "or": "ସୋନ ପାମ୍ପୁଡି",
+   "pa": "ਸੋਨ ਪਾਪੜੀ",
+   "ta": "சோன் பப்டி"
+  },
+  "image": "soan-papdi.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Son_papadi.jpg/330px-Son_papadi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "soft-drink",
+  "name": "Soft Drink",
+  "category": "Beverages",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "কোমল পানীয়",
+   "hi": "कोल्ड ड्रिंक",
+   "te": "కోలా పానీయాలు",
+   "mr": "कोल्ड ड्रिंक"
+  },
+  "image": "soft-drink.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Tumbler_of_cola_with_ice.jpg/330px-Tumbler_of_cola_with_ice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "fruit-juice",
+  "name": "Fruit Juice",
+  "category": "Beverages",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "রস",
+   "hi": "फलों का रस",
+   "kn": "ರಸ",
+   "ml": "പഴച്ചാറ്",
+   "pa": "ਜੂਸ",
+   "ta": "சாறு",
+   "te": "ఫలరసం",
+   "mr": "फळांचा रस"
+  },
+  "image": "fruit-juice.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Orange_juice_1.jpg/330px-Orange_juice_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "drinking-water",
+  "name": "Drinking Water",
+  "category": "Beverages",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "पानी की बोतल",
+   "ml": "കുപ്പിവെള്ളം",
+   "ta": "புட்டித் தண்ணீர்",
+   "mr": "पाण्याची बाटली"
+  },
+  "image": "drinking-water.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Water_Bottle_%2851308317077%29.jpg/330px-Water_Bottle_%2851308317077%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "soda",
+  "name": "Soda",
+  "category": "Beverages",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "सोडा",
+   "kn": "ಇಂಗಾಲಾಮ್ಲಮಿಶ್ರಿತ ನೀರು",
+   "ml": "സോഡാജലം",
+   "ta": "சோடா நீர்",
+   "mr": "सोडा"
+  },
+  "image": "soda.svg",
+  "photo": false
+ },
+ {
+  "id": "sharbat-syrup",
+  "name": "Sharbat Syrup",
+  "category": "Beverages",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "शरबत",
+   "mr": "सरबत"
+  },
+  "image": "sharbat-syrup.svg",
+  "photo": false
+ },
+ {
+  "id": "baby-food-cereal",
+  "name": "Baby Food Cereal",
+  "category": "Baby Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "শিশুর খাবার",
+   "hi": "शिशु आहार",
+   "mr": "बाळाचा आहार"
+  },
+  "image": "baby-food-cereal.svg",
+  "photo": false
+ },
+ {
+  "id": "infant-milk-powder",
+  "name": "Infant Milk Powder",
+  "category": "Baby Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "বেবি ফর্মুলা",
+   "ml": "ശിശു ഫോർമുല",
+   "hi": "शिशु दूध पाउडर",
+   "mr": "बाळाची दूध पावडर"
+  },
+  "image": "infant-milk-powder.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Infant_formula.jpg/330px-Infant_formula.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "diapers",
+  "name": "Diapers",
+  "category": "Baby Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "ডায়াপার",
+   "hi": "डायपर",
+   "ta": "அணையாடை",
+   "mr": "डायपर"
+  },
+  "image": "diapers.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Disposablediaper.JPG/330px-Disposablediaper.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "baby-oil",
+  "name": "Baby Oil",
+  "category": "Baby Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "बेबी ऑयल",
+   "mr": "बेबी ऑइल"
+  },
+  "image": "baby-oil.svg",
+  "photo": false
+ },
+ {
+  "id": "baby-powder",
+  "name": "Baby Powder",
+  "category": "Baby Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "बेबी पाउडर",
+   "mr": "बेबी पावडर"
+  },
+  "image": "baby-powder.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Johnsons_Baby_Powder_1%2C5_OZS_talc%2C_pic4.JPG/330px-Johnsons_Baby_Powder_1%2C5_OZS_talc%2C_pic4.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "baby-wipes",
+  "name": "Baby Wipes",
+  "category": "Baby Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "बेबी वाइप्स",
+   "mr": "बेबी वाइप्स"
+  },
+  "image": "baby-wipes.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Erfrischungstuch.jpg/330px-Erfrischungstuch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "feeding-bottle",
+  "name": "Feeding Bottle",
+  "category": "Baby Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "ফিডার",
+   "hi": "दूध की बोतल",
+   "mr": "दुधाची बाटली"
+  },
+  "image": "feeding-bottle.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Transparante_kunststof_zuigfles_met_blauwe_dop_en_siliconen_speen%2C_antilekplaatje_en_schroefbevestiging%2C_objectnr_83556-A-E.JPG/330px-Transparante_kunststof_zuigfles_met_blauwe_dop_en_siliconen_speen%2C_antilekplaatje_en_schroefbevestiging%2C_objectnr_83556-A-E.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "detergent-powder",
+  "name": "Detergent Powder",
+  "category": "Household",
+  "unit": "1 kg",
+  "loose": false,
+  "names": {
+   "ta": "சலவைத்தூள்",
+   "hi": "कपड़े धोने का पाउडर",
+   "mr": "धुण्याची पावडर"
+  },
+  "image": "detergent-powder.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Pralni_pra%C5%A1ek.JPG/330px-Pralni_pra%C5%A1ek.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "washing-soap",
+  "name": "Washing Soap",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "कपड़े धोने का साबुन",
+   "mr": "कपड्याचा साबण"
+  },
+  "image": "washing-soap.svg",
+  "photo": false
+ },
+ {
+  "id": "dishwash-bar",
+  "name": "Dishwash Bar",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "बर्तन साबुन",
+   "mr": "भांड्याचा साबण"
+  },
+  "image": "dishwash-bar.svg",
+  "photo": false
+ },
+ {
+  "id": "dishwash-liquid",
+  "name": "Dishwash Liquid",
+  "category": "Household",
+  "unit": "500 ml",
+  "loose": false,
+  "names": {
+   "hi": "बर्तन धोने का लिक्विड",
+   "mr": "भांडी धुण्याचे लिक्विड"
+  },
+  "image": "dishwash-liquid.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Afwasmiddel.jpg/330px-Afwasmiddel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "phenyl-floor-cleaner",
+  "name": "Phenyl (Floor Cleaner)",
+  "category": "Household",
+  "unit": "1 L",
+  "loose": false,
+  "names": {
+   "hi": "फिनाइल",
+   "mr": "फिनाईल"
+  },
+  "image": "phenyl-floor-cleaner.svg",
+  "photo": false
+ },
+ {
+  "id": "toilet-cleaner",
+  "name": "Toilet Cleaner",
+  "category": "Household",
+  "unit": "500 ml",
+  "loose": false,
+  "names": {
+   "bn": "শৌচাগার পরিষ্কারক",
+   "hi": "टॉयलेट क्लीनर",
+   "mr": "टॉयलेट क्लीनर"
+  },
+  "image": "toilet-cleaner.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ToiletcleanersbyAlofok_%284%29.JPG/330px-ToiletcleanersbyAlofok_%284%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "scrub-pad",
+  "name": "Scrub Pad",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "स्क्रबर",
+   "mr": "घासणी"
+  },
+  "image": "scrub-pad.svg",
+  "photo": false
+ },
+ {
+  "id": "broom",
+  "name": "Broom",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "as": "বাঢ়নী",
+   "bn": "ঝাঁটা",
+   "hi": "झाड़ू",
+   "kn": "ಪೊರಕೆ",
+   "ml": "ചൂൽ",
+   "mr": "झाडू",
+   "pa": "ਝਾੜੂ",
+   "ta": "துடைப்பம்",
+   "te": "చీపురు"
+  },
+  "image": "broom.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/BroomsforSale.jpg/330px-BroomsforSale.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "matchbox",
+  "name": "Matchbox",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "as": "জুইশলা",
+   "bn": "দিয়াশলাই",
+   "hi": "माचिस",
+   "kn": "ಬೆಂಕಿಕಡ್ಡಿ",
+   "ml": "തീപ്പെട്ടി",
+   "ta": "தீக்குச்சி",
+   "te": "అగ్గిపుల్ల",
+   "mr": "काडेपेटी"
+  },
+  "image": "matchbox.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Friction_d%27une_allumette.jpg/330px-Friction_d%27une_allumette.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "candle",
+  "name": "Candle",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "মোমবাতি",
+   "hi": "मोमबत्ती",
+   "kn": "ಮೋಂಬತ್ತಿ",
+   "ml": "മെഴുകുതിരി",
+   "pa": "ਮੋਮਬੱਤੀ",
+   "ta": "மெழுகுவர்த்தி",
+   "te": "కొవ్వొత్తి",
+   "mr": "मेणबत्ती"
+  },
+  "image": "candle.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/LA2_Skultuna_kontorsljusstake.jpg/330px-LA2_Skultuna_kontorsljusstake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "mosquito-coil",
+  "name": "Mosquito Coil",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "মশার কয়েল",
+   "hi": "मच्छर अगरबत्ती",
+   "mr": "डास अगरबत्ती"
+  },
+  "image": "mosquito-coil.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Mosquito_coil.JPG/330px-Mosquito_coil.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "naphthalene-balls",
+  "name": "Naphthalene Balls",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "ন্যাফথালিন",
+   "hi": "फिनाइल की गोली",
+   "ml": "നാഫ്തലീൻ",
+   "ta": "நாப்தலீன்",
+   "mr": "डांबर गोळ्या"
+  },
+  "image": "naphthalene-balls.svg",
+  "photo": false
+ },
+ {
+  "id": "battery-cell",
+  "name": "Battery Cell",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "बैटरी सेल",
+   "mr": "बॅटरी सेल"
+  },
+  "image": "battery-cell.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/AA_matchstick-1.jpg/330px-AA_matchstick-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "bulb",
+  "name": "Bulb",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "এলইডি বাতি",
+   "hi": "बल्ब",
+   "ta": "ஒளிகாலும் இருவாயி விளக்கு",
+   "mr": "बल्ब"
+  },
+  "image": "bulb.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Led-lampa.jpg/330px-Led-lampa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "garbage-bags",
+  "name": "Garbage Bags",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "कचरा थैली",
+   "mr": "कचरा पिशवी"
+  },
+  "image": "garbage-bags.svg",
+  "photo": false
+ },
+ {
+  "id": "aluminium-foil",
+  "name": "Aluminium Foil",
+  "category": "Household",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "एल्युमिनियम फॉयल",
+   "mr": "ॲल्युमिनियम फॉईल"
+  },
+  "image": "aluminium-foil.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Aluminio.jpg/330px-Aluminio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "bath-soap",
+  "name": "Bath Soap",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "as": "চাবোন",
+   "bn": "সাবান",
+   "hi": "नहाने का साबुन",
+   "kn": "ಸಾಬೂನು",
+   "ml": "സോപ്പ്",
+   "mr": "अंघोळीचा साबण",
+   "pa": "ਸਾਬਣ",
+   "ta": "சவர்க்காரம்",
+   "te": "సబ్బు"
+  },
+  "image": "bath-soap.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Handmade_soap_cropped_and_simplified.jpg/330px-Handmade_soap_cropped_and_simplified.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "shampoo",
+  "name": "Shampoo",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "শ্যাম্পু",
+   "hi": "शैम्पू",
+   "kn": "ಶಾಂಪೂ",
+   "ml": "ഷാമ്പു",
+   "mr": "शॅम्पू"
+  },
+  "image": "shampoo.svg",
+  "photo": false
+ },
+ {
+  "id": "hair-oil",
+  "name": "Hair Oil",
+  "category": "Personal Care",
+  "unit": "200 ml",
+  "loose": false,
+  "names": {
+   "hi": "बालों का तेल",
+   "mr": "केसांचे तेल"
+  },
+  "image": "hair-oil.svg",
+  "photo": false
+ },
+ {
+  "id": "toothpaste",
+  "name": "Toothpaste",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "টুথপেস্ট",
+   "hi": "टूथपेस्ट",
+   "ml": "ടൂത്ത് പേസ്റ്റ്",
+   "pa": "ਦੰਦ ਮੰਜਣ",
+   "ta": "பற்பசை",
+   "mr": "टूथपेस्ट"
+  },
+  "image": "toothpaste.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Toothpasteonbrush.jpg/330px-Toothpasteonbrush.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "toothbrush",
+  "name": "Toothbrush",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "as": "দাঁতোন",
+   "bn": "টুথব্রাশ",
+   "hi": "टूथब्रश",
+   "pa": "ਦੰਦਾਂ ਵਾਲਾ ਬੁਰਸ਼",
+   "ta": "பற்தூரிகை",
+   "te": "టూత్ బ్రష్",
+   "mr": "टूथब्रश"
+  },
+  "image": "toothbrush.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Toothbrush_20050716_004.jpg/330px-Toothbrush_20050716_004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "face-cream",
+  "name": "Face Cream",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "फेस क्रीम",
+   "mr": "फेस क्रीम"
+  },
+  "image": "face-cream.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Cream_in_round_container.jpg/330px-Cream_in_round_container.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "talcum-powder",
+  "name": "Talcum Powder",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "टैल्कम पाउडर",
+   "kn": "ಅಭ್ರಕಚೂರ್ಣ",
+   "ml": "ടാൽക്",
+   "ta": "டால்க்",
+   "mr": "टाल्कम पावडर"
+  },
+  "image": "talcum-powder.svg",
+  "photo": false
+ },
+ {
+  "id": "comb",
+  "name": "Comb",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "চিরুনি",
+   "hi": "कंघी",
+   "kn": "ಬಾಚಣಿಗೆ",
+   "ml": "ചീപ്പ്",
+   "mr": "कंगवा",
+   "pa": "ਕੰਘਾ",
+   "ta": "சீப்பு",
+   "te": "దువ్వెన"
+  },
+  "image": "comb.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Plastic_comb%2C_2015-06-07.jpg/330px-Plastic_comb%2C_2015-06-07.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "razor",
+  "name": "Razor",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "pa": "ਰੇਜ਼ਰ",
+   "hi": "रेज़र",
+   "mr": "रेझर"
+  },
+  "image": "razor.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Parker-76R_Safety_Razor.jpg/330px-Parker-76R_Safety_Razor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "sanitary-pads",
+  "name": "Sanitary Pads",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "as": "চেনিটেৰী পেড",
+   "bn": "স্যানিটারি ন্যাপকিন",
+   "hi": "सैनिटरी पैड",
+   "kn": "ಮುಟ್ಟಿನ ಬಟ್ಟೆ",
+   "ml": "സാനിറ്ററി നാപ്കിൻ",
+   "mr": "सॅनिटरी पॅड",
+   "or": "ସାନିଟାରି ନ୍ୟାପ୍‌କିନ୍",
+   "ta": "விடாய்க்கால அணையாடை"
+  },
+  "image": "sanitary-pads.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Sanitary_towel.jpg/330px-Sanitary_towel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "hand-wash",
+  "name": "Hand Wash",
+  "category": "Personal Care",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "bn": "হাত ধোয়া",
+   "hi": "हैंड वॉश",
+   "ml": "കൈകഴുകൽ",
+   "ta": "கை கழுவுதல்",
+   "te": "చేతులు కడుక్కోవడం",
+   "mr": "हँड वॉश"
+  },
+  "image": "hand-wash.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/OCD_handwash.jpg/330px-OCD_handwash.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "mehendi-henna",
+  "name": "Mehendi (Henna)",
+  "category": "Personal Care",
+  "unit": "100 g",
+  "loose": false,
+  "names": {
+   "bn": "মেহেদি",
+   "hi": "मेहंदी",
+   "mr": "मेंदी"
+  },
+  "image": "mehendi-henna.svg",
+  "photo": false
+ },
+ {
+  "id": "potato",
+  "name": "Potato",
+  "category": "Vegetables",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "আলু (পাচলি)",
+   "bn": "আলু",
+   "gu": "બટાકાં",
+   "hi": "आलू",
+   "kn": "ಆಲೂಗಡ್ಡೆ",
+   "ml": "ഉരുളക്കിഴങ്ങ്",
+   "pa": "ਆਲੂ",
+   "ta": "உருளைக் கிழங்கு",
+   "te": "బంగాళదుంప",
+   "mr": "बटाटा"
+  },
+  "image": "potato.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/330px-Patates.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "onion",
+  "name": "Onion",
+  "category": "Vegetables",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "as": "পিঁয়াজ",
+   "bn": "পিঁয়াজ",
+   "gu": "ડુંગળી",
+   "hi": "प्याज",
+   "kn": "ಈರುಳ್ಳಿ",
+   "ml": "ഉള്ളി",
+   "mr": "कांदा",
+   "or": "ପିଆଜ",
+   "pa": "ਪਿਆਜ਼",
+   "ta": "வெங்காயம்",
+   "te": "ఉల్లిపాయ"
+  },
+  "image": "onion.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/330px-Mixed_onions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "tomato",
+  "name": "Tomato",
+  "category": "Vegetables",
+  "unit": "1 kg",
+  "loose": true,
+  "names": {
+   "bn": "টমেটো",
+   "hi": "टमाटर",
+   "kn": "ಟೊಮೇಟೊ",
+   "ml": "തക്കാളി",
+   "mr": "टोमॅटो",
+   "pa": "ਟਮਾਟਰ",
+   "ta": "தக்காளி",
+   "te": "టమాటో"
+  },
+  "image": "tomato.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/330px-Tomato_je.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "garlic",
+  "name": "Garlic",
+  "category": "Vegetables",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "as": "নহৰু",
+   "bn": "রসুন",
+   "gu": "લસણ",
+   "hi": "लहसुन",
+   "kn": "ಬೆಳ್ಳುಳ್ಳಿ",
+   "ml": "വെളുത്തുള്ളി",
+   "mr": "लसूण",
+   "or": "ରସୁଣ",
+   "pa": "ਲਸਣ",
+   "ta": "வெள்ளைப்பூண்டு",
+   "te": "వెల్లుల్లి"
+  },
+  "image": "garlic.svg",
+  "photo": false
+ },
+ {
+  "id": "green-chilli",
+  "name": "Green Chilli",
+  "category": "Vegetables",
+  "unit": "250 g",
+  "loose": true,
+  "names": {
+   "ml": "വറ്റൽ മുളക്",
+   "ta": "சீமை மிளகாய்",
+   "te": "కాప్సికం ఆనం",
+   "hi": "हरी मिर्च",
+   "mr": "हिरवी मिरची"
+  },
+  "image": "green-chilli.svg",
+  "photo": false
+ },
+ {
+  "id": "lemon",
+  "name": "Lemon",
+  "category": "Vegetables",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "as": "নেমু",
+   "bn": "লেবু",
+   "gu": "લીંબુ",
+   "hi": "नींबू",
+   "kn": "ನಿಂಬೆ",
+   "ml": "ചെറുനാരകം",
+   "mr": "लिंबू",
+   "pa": "ਨਿੰਬੂ",
+   "ta": "எலுமிச்சை",
+   "te": "నిమ్మ"
+  },
+  "image": "lemon.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/P1030323.JPG/330px-P1030323.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "agarbatti",
+  "name": "Agarbatti",
+  "category": "Pooja & Stationery",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "अगरबत्ती",
+   "mr": "अगरबत्ती",
+   "ta": "ஊதுபத்தி"
+  },
+  "image": "agarbatti.svg",
+  "photo": false
+ },
+ {
+  "id": "camphor-kapur",
+  "name": "Camphor (Kapur)",
+  "category": "Pooja & Stationery",
+  "unit": "50 g",
+  "loose": false,
+  "names": {
+   "as": "কৰ্পূৰ",
+   "bn": "কর্পূর",
+   "gu": "કપૂર",
+   "kn": "ಕರ್ಪೂರ",
+   "ml": "കർപ്പൂരം (സുഗന്ധദ്രവ്യം)",
+   "mr": "कापूर",
+   "ta": "கற்பூரம்",
+   "te": "కర్పూరం",
+   "hi": "कपूर"
+  },
+  "image": "camphor-kapur.svg",
+  "photo": false
+ },
+ {
+  "id": "kumkum",
+  "name": "Kumkum",
+  "category": "Pooja & Stationery",
+  "unit": "50 g",
+  "loose": false,
+  "names": {
+   "hi": "कुमकुम",
+   "kn": "ಕುಂಕುಮ",
+   "mr": "कुंकू",
+   "pa": "ਕੁਮਕੁਮ",
+   "ta": "குங்குமம்",
+   "te": "కుంకుమ"
+  },
+  "image": "kumkum.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Indian_dyes_%282009%29a.jpg/330px-Indian_dyes_%282009%29a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "cotton-wicks",
+  "name": "Cotton Wicks",
+  "category": "Pooja & Stationery",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "kn": "ಬತ್ತಿ",
+   "hi": "रूई की बाती",
+   "mr": "कापसाच्या वाती"
+  },
+  "image": "cotton-wicks.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Docht_einer_Kerze_2008-01-18.jpg/330px-Docht_einer_Kerze_2008-01-18.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "notebook",
+  "name": "Notebook",
+  "category": "Pooja & Stationery",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "hi": "कॉपी",
+   "pa": "ਕਾਪੀ",
+   "ta": "குறிப்பேடு",
+   "te": "నోట్ బుక్",
+   "mr": "वही"
+  },
+  "image": "notebook.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Notebooks.jpg/330px-Notebooks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "pen",
+  "name": "Pen",
+  "category": "Pooja & Stationery",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "as": "বলপে'ন",
+   "bn": "বলপয়েন্ট কলম",
+   "gu": "બોલપેન",
+   "hi": "पेन",
+   "ml": "ബോൾ പെൻ",
+   "pa": "ਬਾਲ ਪੈੱਨ",
+   "ta": "குமிழ்முனைப் பேனா",
+   "te": "బాల్ పెన్",
+   "mr": "पेन"
+  },
+  "image": "pen.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/03-BICcristal2008-03-26.jpg/330px-03-BICcristal2008-03-26.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ {
+  "id": "pencil",
+  "name": "Pencil",
+  "category": "Pooja & Stationery",
+  "unit": "1 pc",
+  "loose": false,
+  "names": {
+   "as": "পেঞ্চিল",
+   "bn": "পেন্সিল",
+   "hi": "पेंसिल",
+   "ml": "പെൻസിൽ",
+   "mr": "पेन्सिल",
+   "or": "ପେନ୍‌ସିଲ",
+   "pa": "ਪੈਨਸਿਲ",
+   "ta": "கரிக்கோல்",
+   "te": "పెన్సిల్"
+  },
+  "image": "pencil.jpg",
+  "photo": true,
+  "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Pencils_hb.jpg/330px-Pencils_hb.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ }
+]

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /register
+Allow: /login
+Disallow: /shops
+Disallow: /cart
+Disallow: /orders
+Disallow: /owner
+Sitemap: https://www.example.com/sitemap.xml

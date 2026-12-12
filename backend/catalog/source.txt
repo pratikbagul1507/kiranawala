@@ -1,0 +1,185 @@
+# English|Hindi|Marathi|unit|loose(1=sold by weight/volume)|Wikipedia title
+## Atta, Rice & Dal
+Basmati Rice|बासमती चावल|बासमती तांदूळ|1 kg|1|Basmati
+Rice|चावल|तांदूळ|1 kg|1|Rice
+Gehu Atta (Wheat Flour)|गेहूं का आटा|गव्हाचे पीठ|5 kg|1|Atta flour
+Wheat|गेहूं|गहू|1 kg|1|Wheat
+Maida|मैदा|मैदा|500 g|1|Maida flour
+Besan (Gram Flour)|बेसन|बेसन|500 g|1|Gram flour
+Rava (Suji)|सूजी (रवा)|रवा|500 g|1|Semolina
+Poha|पोहा|पोहे|500 g|1|Flattened rice
+Murmura (Puffed Rice)|मुरमुरा|मुरमुरे|500 g|1|Puffed rice
+Sabudana|साबूदाना|साबुदाणा|500 g|1|Sago
+Jowar|ज्वार|ज्वारी|1 kg|1|Sorghum
+Bajra|बाजरा|बाजरी|1 kg|1|Pearl millet
+Ragi|रागी|नाचणी|1 kg|1|Eleusine coracana
+Maize|मक्का|मका|1 kg|1|Maize
+Oats|ओट्स|ओट्स|500 g|0|Oat
+Dalia (Broken Wheat)|दलिया|दलिया|500 g|1|Bulgur
+Vermicelli|सेवई|शेवया|400 g|0|Vermicelli
+Toor Dal|तूर दाल|तूर डाळ|1 kg|1|Pigeon pea
+Chana Dal|चना दाल|चणा डाळ|1 kg|1|Chana dal
+Moong Dal|मूंग दाल|मूग डाळ|1 kg|1|Dal
+Moong (Whole)|साबुत मूंग|मूग|1 kg|1|Mung bean
+Urad Dal|उड़द दाल|उडीद डाळ|1 kg|1|Vigna mungo
+Masoor Dal|मसूर दाल|मसूर डाळ|1 kg|1|Lentil
+Kabuli Chana|काबुली चना|काबुली चणे|1 kg|1|Chickpea
+Rajma|राजमा|राजमा|1 kg|1|Kidney bean
+Lobia|लोबिया|चवळी|1 kg|1|Cowpea
+Matki|मोठ|मटकी|1 kg|1|Vigna aconitifolia
+Dry Peas|सूखी मटर|वाटाणे|1 kg|1|Pea
+Soya Chunks|सोया वड़ी|सोया वड्या|200 g|0|Textured vegetable protein
+## Oil & Ghee
+Groundnut Oil|मूंगफली तेल|शेंगदाणा तेल|1 L|1|Peanut oil
+Sunflower Oil|सूरजमुखी तेल|सूर्यफूल तेल|1 L|1|Sunflower oil
+Mustard Oil|सरसों तेल|मोहरी तेल|1 L|1|Mustard oil
+Soybean Oil|सोयाबीन तेल|सोयाबीन तेल|1 L|1|Soybean oil
+Coconut Oil|नारियल तेल|खोबरेल तेल|500 ml|1|Coconut oil
+Sesame Oil|तिल का तेल|तिळाचे तेल|500 ml|1|Sesame oil
+Ghee|घी|तूप|1 kg|1|Ghee
+Vanaspati|वनस्पति घी|वनस्पती तूप|1 kg|1|Vanaspati
+## Masala & Salt
+Salt|नमक|मीठ|1 kg|0|Salt
+Rock Salt (Sendha Namak)|सेंधा नमक|सैंधव मीठ|1 kg|1|Halite
+Black Salt|काला नमक|काळे मीठ|200 g|1|Kala namak
+Haldi (Turmeric)|हल्दी|हळद|200 g|1|Turmeric
+Red Chilli Powder|लाल मिर्च पाउडर|लाल तिखट|200 g|1|Chili powder
+Dried Red Chilli|सूखी लाल मिर्च|सुकी लाल मिरची|200 g|1|Chili pepper
+Jeera (Cumin)|जीरा|जिरे|100 g|1|Cumin
+Rai (Mustard Seeds)|राई|मोहरी|100 g|1|Mustard seed
+Dhaniya (Coriander Seeds)|साबुत धनिया|धणे|200 g|1|Coriander
+Garam Masala|गरम मसाला|गरम मसाला|100 g|1|Garam masala
+Black Pepper|काली मिर्च|काळी मिरी|100 g|1|Black pepper
+Cardamom|इलायची|वेलची|50 g|1|Cardamom
+Clove|लौंग|लवंग|50 g|1|Clove
+Cinnamon|दालचीनी|दालचिनी|50 g|1|Cinnamon
+Bay Leaf|तेज पत्ता|तमालपत्र|50 g|1|Bay leaf
+Fennel (Saunf)|सौंफ|बडीशेप|100 g|1|Fennel
+Fenugreek (Methi Seeds)|मेथी दाना|मेथी दाणे|100 g|1|Fenugreek
+Ajwain|अजवाइन|ओवा|100 g|1|Ajwain
+Asafoetida (Hing)|हींग|हिंग|50 g|0|Asafoetida
+Sesame Seeds|तिल|तीळ|200 g|1|Sesame
+Poppy Seeds|खसखस|खसखस|100 g|1|Poppy seed
+Dry Ginger (Sonth)|सोंठ|सुंठ|100 g|1|Ginger
+Amchur|अमचूर|आमचूर|100 g|1|Amchoor
+Tamarind|इमली|चिंच|500 g|1|Tamarind
+Kokum|कोकम|कोकम|200 g|1|Garcinia indica
+Pickle|अचार|लोणचे|500 g|0|South Asian pickle
+Papad|पापड़|पापड|200 g|0|Papadum
+Tomato Ketchup|टोमैटो केचप|टोमॅटो केचप|500 g|0|Ketchup
+Vinegar|सिरका|व्हिनेगर|500 ml|0|Vinegar
+Soy Sauce|सोया सॉस|सोया सॉस|200 ml|0|Soy sauce
+## Sugar & Tea
+Sugar|चीनी|साखर|1 kg|1|Sugar
+Gud (Jaggery)|गुड़|गूळ|1 kg|1|Jaggery
+Mishri (Rock Candy)|मिश्री|खडीसाखर|250 g|1|Rock candy
+Honey|शहद|मध|250 g|0|Honey
+Tea|चाय पत्ती|चहा पावडर|250 g|1|Black tea
+Green Tea Leaves|ग्रीन टी|ग्रीन टी|100 g|1|Green tea
+Coffee|कॉफी|कॉफी|100 g|0|Instant coffee
+## Dry Fruits
+Moongfali (Peanuts)|मूंगफली|शेंगदाणे|500 g|1|Peanut
+Cashew|काजू|काजू|250 g|1|Cashew
+Almonds|बादाम|बदाम|250 g|1|Almond
+Raisins|किशमिश|मनुका|250 g|1|Raisin
+Dates|खजूर|खजूर|500 g|1|Date palm
+Walnut|अखरोट|अक्रोड|250 g|1|Walnut
+Pistachio|पिस्ता|पिस्ता|100 g|1|Pistachio
+Dried Fig|अंजीर|अंजीर|250 g|1|Fig
+Dry Coconut|सूखा नारियल|सुके खोबरे|500 g|1|Copra
+Makhana|मखाना|मखाणा|100 g|1|Euryale ferox
+## Dairy
+Milk|दूध|दूध|1 L|1|Milk
+Curd (Dahi)|दही|दही|500 g|1|Dahi (curd)
+Paneer|पनीर|पनीर|200 g|1|Paneer
+Butter|मक्खन|लोणी (बटर)|100 g|0|Butter
+Cheese|चीज़|चीज|200 g|0|Cheese
+Buttermilk (Chaas)|छाछ|ताक|500 ml|0|Buttermilk
+Lassi|लस्सी|लस्सी|200 ml|0|Lassi
+Shrikhand|श्रीखंड|श्रीखंड|250 g|0|Shrikhand
+Condensed Milk|कंडेंस्ड मिल्क|कंडेन्स्ड मिल्क|400 g|0|Condensed milk
+Milk Powder|दूध पाउडर|दूध पावडर|500 g|0|Powdered milk
+Eggs (12)|अंडे|अंडी|1 pc|0|Egg as food
+Bread|ब्रेड|ब्रेड|1 pc|0|Sliced bread
+Pav|पाव|पाव|1 pc|0|Pav (bread)
+## Biscuits & Snacks
+Biscuits|बिस्कुट|बिस्किट|1 pc|0|Biscuit
+Cream Biscuits|क्रीम बिस्कुट|क्रीम बिस्किट|1 pc|0|Sandwich cookie
+Toast (Rusk)|टोस्ट|टोस्ट|200 g|0|Rusk
+Khari|खारी|खारी|200 g|0|Puff pastry
+Cake|केक|केक|1 pc|0|Cupcake
+Namkeen|नमकीन|फरसाण|500 g|1|Bombay mix
+Bhujia Sev|भुजिया सेव|शेव|500 g|1|Sev (food)
+Chivda|चिवड़ा|चिवडा|500 g|1|Chevdo
+Chakli|चकली|चकली|250 g|1|Chakli
+Potato Chips|आलू चिप्स|बटाटा वेफर्स|1 pc|0|Potato chip
+Noodles|नूडल्स|नूडल्स|1 pc|0|Instant noodle
+Pasta|पास्ता|पास्ता|500 g|0|Pasta
+Popcorn|पॉपकॉर्न|पॉपकॉर्न|1 pc|0|Popcorn
+Cornflakes|कॉर्नफ्लेक्स|कॉर्नफ्लेक्स|500 g|0|Corn flakes
+Jam|जैम|जॅम|500 g|0|Fruit preserves
+Chocolate|चॉकलेट|चॉकलेट|1 pc|0|Chocolate bar
+Toffee|टॉफी|गोळ्या (टॉफी)|1 pc|0|Toffee
+Lollipop|लॉलीपॉप|लॉलीपॉप|1 pc|0|Lollipop
+Chewing Gum|च्युइंग गम|च्युइंग गम|1 pc|0|Chewing gum
+Chikki|चिक्की|चिक्की|250 g|0|Chikki
+Soan Papdi|सोन पापड़ी|सोन पापडी|500 g|0|Soan papdi
+## Beverages
+Soft Drink|कोल्ड ड्रिंक|कोल्ड ड्रिंक|1 pc|0|Soft drink
+Fruit Juice|फलों का रस|फळांचा रस|1 pc|0|Juice
+Drinking Water|पानी की बोतल|पाण्याची बाटली|1 pc|0|Bottled water
+Soda|सोडा|सोडा|1 pc|0|Carbonated water
+Sharbat Syrup|शरबत|सरबत|1 pc|0|Sharbat
+## Baby Care
+Baby Food Cereal|शिशु आहार|बाळाचा आहार|1 pc|0|Baby food
+Infant Milk Powder|शिशु दूध पाउडर|बाळाची दूध पावडर|1 pc|0|Infant formula
+Diapers|डायपर|डायपर|1 pc|0|Diaper
+Baby Oil|बेबी ऑयल|बेबी ऑइल|1 pc|0|Baby oil
+Baby Powder|बेबी पाउडर|बेबी पावडर|1 pc|0|Baby powder
+Baby Wipes|बेबी वाइप्स|बेबी वाइप्स|1 pc|0|Wet wipe
+Feeding Bottle|दूध की बोतल|दुधाची बाटली|1 pc|0|Baby bottle
+## Household
+Detergent Powder|कपड़े धोने का पाउडर|धुण्याची पावडर|1 kg|0|Laundry detergent
+Washing Soap|कपड़े धोने का साबुन|कपड्याचा साबण|1 pc|0|Soap
+Dishwash Bar|बर्तन साबुन|भांड्याचा साबण|1 pc|0|Dishwashing
+Dishwash Liquid|बर्तन धोने का लिक्विड|भांडी धुण्याचे लिक्विड|500 ml|0|Dishwashing liquid
+Phenyl (Floor Cleaner)|फिनाइल|फिनाईल|1 L|0|Floor cleaning
+Toilet Cleaner|टॉयलेट क्लीनर|टॉयलेट क्लीनर|500 ml|0|Toilet cleaner
+Scrub Pad|स्क्रबर|घासणी|1 pc|0|Scouring pad
+Broom|झाड़ू|झाडू|1 pc|0|Broom
+Matchbox|माचिस|काडेपेटी|1 pc|0|Match
+Candle|मोमबत्ती|मेणबत्ती|1 pc|0|Candle
+Mosquito Coil|मच्छर अगरबत्ती|डास अगरबत्ती|1 pc|0|Mosquito coil
+Naphthalene Balls|फिनाइल की गोली|डांबर गोळ्या|1 pc|0|Naphthalene
+Battery Cell|बैटरी सेल|बॅटरी सेल|1 pc|0|AA battery
+Bulb|बल्ब|बल्ब|1 pc|0|LED lamp
+Garbage Bags|कचरा थैली|कचरा पिशवी|1 pc|0|Bin bag
+Aluminium Foil|एल्युमिनियम फॉयल|ॲल्युमिनियम फॉईल|1 pc|0|Aluminium foil
+## Personal Care
+Bath Soap|नहाने का साबुन|अंघोळीचा साबण|1 pc|0|Bar soap
+Shampoo|शैम्पू|शॅम्पू|1 pc|0|Shampoo
+Hair Oil|बालों का तेल|केसांचे तेल|200 ml|0|Hair oil
+Toothpaste|टूथपेस्ट|टूथपेस्ट|1 pc|0|Toothpaste
+Toothbrush|टूथब्रश|टूथब्रश|1 pc|0|Toothbrush
+Face Cream|फेस क्रीम|फेस क्रीम|1 pc|0|Cream (pharmaceutical)
+Talcum Powder|टैल्कम पाउडर|टाल्कम पावडर|1 pc|0|Talc
+Comb|कंघी|कंगवा|1 pc|0|Comb
+Razor|रेज़र|रेझर|1 pc|0|Safety razor
+Sanitary Pads|सैनिटरी पैड|सॅनिटरी पॅड|1 pc|0|Menstrual pad
+Hand Wash|हैंड वॉश|हँड वॉश|1 pc|0|Hand washing
+Mehendi (Henna)|मेहंदी|मेंदी|100 g|0|Henna
+## Vegetables
+Potato|आलू|बटाटा|1 kg|1|Potato
+Onion|प्याज|कांदा|1 kg|1|Onion
+Tomato|टमाटर|टोमॅटो|1 kg|1|Tomato
+Garlic|लहसुन|लसूण|250 g|1|Garlic
+Green Chilli|हरी मिर्च|हिरवी मिरची|250 g|1|Capsicum annuum
+Lemon|नींबू|लिंबू|1 pc|0|Lemon
+## Pooja & Stationery
+Agarbatti|अगरबत्ती|अगरबत्ती|1 pc|0|Incense stick
+Camphor (Kapur)|कपूर|कापूर|50 g|0|Camphor
+Kumkum|कुमकुम|कुंकू|50 g|0|Kumkum
+Cotton Wicks|रूई की बाती|कापसाच्या वाती|1 pc|0|Candle wick
+Notebook|कॉपी|वही|1 pc|0|Notebook
+Pen|पेन|पेन|1 pc|0|Ballpoint pen
+Pencil|पेंसिल|पेन्सिल|1 pc|0|Pencil

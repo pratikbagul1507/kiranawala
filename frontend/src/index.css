@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ink-50 font-sans text-ink-900 antialiased; }
+  h1, h2, h3 { @apply tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-500 ring-offset-2; }
+}
+@layer components {
+  .input { @apply w-full rounded-xl border border-ink-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-sm outline-none transition placeholder:text-ink-500/70 focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+  .input-error { @apply border-red-500 focus:border-red-500 focus:ring-red-100; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink-700 shadow-sm transition hover:border-ink-500 hover:bg-ink-50 active:scale-[.98]; }
+  .card { @apply rounded-2xl border border-ink-100 bg-white shadow-soft; }
+  .err { @apply mt-1.5 text-xs font-medium text-red-600; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .skeleton { @apply animate-pulse rounded-xl bg-ink-100; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-widest text-brand-600; }
+}
+
+@layer components {
+  .alert { @apply flex items-start gap-3 rounded-2xl border border-l-4 p-4 text-sm font-medium shadow-soft; }
+  .alert::before { @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white; }
+  .alert-success { @apply border-green-200 border-l-green-500 bg-gradient-to-r from-green-50 to-white text-green-800; }
+  .alert-success::before { content: '✓'; @apply bg-green-500; }
+  .alert-error { @apply border-red-200 border-l-red-500 bg-gradient-to-r from-red-50 to-white text-red-800; }
+  .alert-error::before { content: '!'; @apply bg-red-500; }
+  .alert-warn { @apply border-yellow-200 border-l-yellow-500 bg-gradient-to-r from-yellow-50 to-white text-yellow-900; }
+  .alert-warn::before { content: '!'; @apply bg-yellow-500; }
+  .pop { animation: pop .18s ease-out; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }

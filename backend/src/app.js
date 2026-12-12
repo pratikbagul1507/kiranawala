@@ -52,7 +52,9 @@ export function connect() {
   ready ||= (async () => {
     // fail fast (8s) instead of hanging until Vercel kills the function if Atlas is unreachable
     await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 8000 });
-    const { ADMIN_EMAIL, ADMIN_MOBILE, ADMIN_PASSWORD } = process.env;
+    // Vercel keeps quotes and spaces pasted around a value, so strip them (e.g. "'pass#word'" -> pass#word)
+    const clean = (v = '') => v.trim().replace(/^(['"])(.*)\1$/s, '$2');
+    const ADMIN_EMAIL = clean(process.env.ADMIN_EMAIL), ADMIN_MOBILE = clean(process.env.ADMIN_MOBILE), ADMIN_PASSWORD = clean(process.env.ADMIN_PASSWORD);
     if (ADMIN_EMAIL && ADMIN_PASSWORD)
       await Admin.updateOne({ email: ADMIN_EMAIL.toLowerCase() }, { mobile: ADMIN_MOBILE, password: await bcrypt.hash(ADMIN_PASSWORD, 12) }, { upsert: true });
     console.log('MongoDB connected');

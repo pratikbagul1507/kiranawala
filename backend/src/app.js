@@ -26,7 +26,14 @@ app.set('trust proxy', 1); // behind Vercel's proxy: needed for rate limiting an
 // CLIENT_URL can hold one site or several, separated by commas
 const allowed = (process.env.CLIENT_URL || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(cors({ origin: (origin, cb) => cb(null, !origin || allowed.includes(origin)), credentials: true }));
+app.use(cors({
+  origin: (origin, cb) => {
+    const ok = !origin || allowed.includes(origin);
+    if (!ok) console.warn(`CORS blocked origin ${origin}. Set CLIENT_URL to exactly this address (allowed now: ${allowed.join(', ') || 'none'})`);
+    cb(null, ok);
+  },
+  credentials: true,
+}));
 app.use(express.json());
 app.use(cookieParser());
 

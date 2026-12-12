@@ -1,5 +1,10 @@
 // Backend address. Empty in development (Vite proxies /api); on Vercel set VITE_API_URL to the backend URL.
-export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+// Tolerates a missing https://, a trailing slash, or a trailing /api (requests add /api themselves).
+function cleanUrl(u = '') {
+  u = u.trim().replace(/\/+$/, '').replace(/\/api$/i, '');
+  return u && !/^https?:\/\//i.test(u) ? `https://${u}` : u;
+}
+export const API_URL = cleanUrl(import.meta.env.VITE_API_URL);
 
 export async function api(path, { method = 'GET', body, form } = {}) {
   const opts = { method, credentials: 'include', headers: {} };
@@ -7,7 +12,10 @@ export async function api(path, { method = 'GET', body, form } = {}) {
   else if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
   let res;
   try { res = await fetch(`${API_URL}/api${path}`, opts); }
-  catch { throw { message: 'Cannot reach the server. Is the backend running?', errors: {} }; }
+  catch (e) {
+    console.error(`Request to ${API_URL}/api${path} failed:`, e);
+    throw { message: `Cannot reach the server${API_URL ? ` (${API_URL})` : ''}. Check that the backend is running and VITE_API_URL is its correct address.`, errors: {} };
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw { status: res.status, message: data.message || (res.status >= 500 ? 'Server is not running. Please start the backend and database (start.bat), then try again.' : 'Something went wrong'), errors: data.errors || {} };
   return data;

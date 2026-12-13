@@ -1,12 +1,7 @@
-// Backend address. Empty in development (Vite proxies /api); on Vercel set VITE_API_URL to the backend URL.
-// Tolerates a missing https://, a trailing slash, or a trailing /api (requests add /api themselves).
-function cleanUrl(u = '') {
-  u = u.trim().replace(/\/+$/, '').replace(/\/api$/i, '');
-  return u && !/^https?:\/\//i.test(u) ? `https://${u}` : u;
-}
-// Deployed build: use VITE_API_URL, or this address if it is empty. Local dev stays empty so Vite's proxy is used.
-const DEFAULT_API_URL = 'https://kiranawala-tau.vercel.app';
-export const API_URL = cleanUrl(import.meta.env.VITE_API_URL) || (import.meta.env.PROD ? DEFAULT_API_URL : '');
+// The site always calls its own address (/api, /uploads). In development Vite forwards these to the
+// local backend; on Vercel the rewrites in vercel.json forward them to the backend project. This keeps
+// the login cookie "first-party" - mobile browsers block cookies from a different website.
+export const API_URL = '';
 
 export async function api(path, { method = 'GET', body, form } = {}) {
   const opts = { method, credentials: 'include', headers: {} };
@@ -19,7 +14,7 @@ export async function api(path, { method = 'GET', body, form } = {}) {
   try { res = await fetch(`${API_URL}/api${path}`, opts); }
   catch (e) {
     console.error(`Request to ${API_URL}/api${path} failed:`, e);
-    throw { message: e.name === 'AbortError' ? 'The server is taking too long. Please check your internet and try again.' : `Cannot reach the server${API_URL ? ` (${API_URL})` : ''}. Check that the backend is running and VITE_API_URL is its correct address.`, errors: {} };
+    throw { message: e.name === 'AbortError' ? 'The server is taking too long. Please check your internet and try again.' : `Cannot reach the server${API_URL ? ` (${API_URL})` : ''}. Please check your internet and try again.`, errors: {} };
   }
   clearTimeout(stop);
   const data = await res.json().catch(() => ({}));

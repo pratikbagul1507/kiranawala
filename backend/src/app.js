@@ -5,7 +5,7 @@ import cors from 'cors';
 import compression from 'compression';
 import bcrypt from 'bcryptjs';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import path from 'path';
 import crypto from 'crypto';
 import { HASH_COST } from './hash.js';
@@ -90,7 +90,8 @@ app.get('/uploads/:name', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 app.use('/uploads', express.static(UPLOAD_DIR));
-app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, message: { message: 'Too many attempts. Try again later.' } }));
+app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, skipSuccessfulRequests: true,
+  keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${String(req.body?.identifier || '').trim().toLowerCase()}`, message: { message: 'Too many attempts. Try again later.' } }));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/shops', shopRoutes);

@@ -20,10 +20,11 @@ export async function requireOpenShop(req, res, next) {
 
 export const COOKIE = 'kirana_session';
 
-// Same attributes for setting and clearing: a cross-site cookie (Vercel) is only removed if they match
+// The website reaches the API through its own domain (see frontend/vercel.json), so the cookie can be
+// 'lax': other websites cannot send requests with it. Same attributes are used to set and to clear it.
 export const cookieOptions = {
   httpOnly: true,
-  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // none: frontend and API are on different Vercel domains
+  sameSite: 'lax',
   secure: process.env.NODE_ENV === 'production',
   path: '/',
 };

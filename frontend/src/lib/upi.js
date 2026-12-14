@@ -37,12 +37,15 @@ export async function readQr(file) {
   return null;
 }
 
+// Apps allow a website to open a payment only for business (merchant) UPI IDs. For personal IDs they
+// decline it "for security reasons", so those customers pay with the QR or the UPI ID instead.
+export const isBusiness = (payee) => !!payee?.mc && payee.mc !== '0000';
+
 // The payee's details plus the amount of this order, as used in both the app link and the QR.
 function payQuery(payee, amount, note) {
   // Personal QRs carry extra settings (mode, purpose, aid, mc=0000 ...) that can make an app ignore the
   // amount, so send only the payee. Business QRs keep their merchant details.
-  const business = payee.mc && payee.mc !== '0000';
-  const rest = business ? { ...payee } : { pa: payee.pa, pn: payee.pn || '' };
+  const rest = isBusiness(payee) ? { ...payee } : { pa: payee.pa, pn: payee.pn || '' };
   // a signature made for the original QR is not valid once an amount is added
   delete rest.sign; delete rest.mode; delete rest.orgid;
   const all = { ...rest, am: Number(amount).toFixed(2), cu: 'INR', tn: note };

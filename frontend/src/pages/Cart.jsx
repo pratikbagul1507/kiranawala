@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { APP_NAME, useUpiPayee } from '../components/UpiPay.jsx';
-import { appLink, isPhone } from '../lib/upi.js';
+import { appLink, isBusiness, isPhone } from '../lib/upi.js';
 import { Link, useNavigate } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import { useCart } from '../context/CartContext.jsx';
@@ -62,7 +62,7 @@ export default function Cart() {
       } });
       clear(); nav(`/orders/${order._id}`, { replace: true, state: { placed: true } });
       // online payment on a phone: go straight into PhonePe / Google Pay (the order page has the button too)
-      if (method !== 'cod' && payee && isPhone()) window.location.href = appLink(method, payee, order.total, `KiranaWala order #${order._id.slice(-6).toUpperCase()}`);
+      if (method !== 'cod' && isBusiness(payee) && isPhone()) window.location.href = appLink(method, payee, order.total, `KiranaWala order #${order._id.slice(-6).toUpperCase()}`);
     } catch (err) { setErrors({ ...err.errors, form: err.message }); }
     setBusy(false);
   };
@@ -148,8 +148,8 @@ export default function Cart() {
           {method && method !== 'cod' && (
             <p role="status" className="rounded-lg bg-ink-50 p-3 text-sm text-ink-700">
               {!shop || payee === undefined ? 'Checking the shop\'s QR…'
-                : payee && isPhone() ? `Your order is placed and ${APP_NAME[method]} opens with ${rupee(grand)} filled in.`
-                : payee || qrFile ? 'Your order is placed first; then scan the shop\'s QR on the next page to pay.'
+                : isBusiness(payee) && isPhone() ? `Your order is placed and ${APP_NAME[method]} opens with ${rupee(grand)} filled in.`
+                : payee || qrFile ? 'Your order is placed first; the next page shows a QR with the amount and how to pay.'
                 : `This shop has not uploaded a ${APP_NAME[method]} QR. Please choose cash.`}
             </p>
           )}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { img, rupee } from '../lib/api.js';
-import { amountQr, appLink, isPhone, readQr } from '../lib/upi.js';
+import { amountQr, appLink, isBusiness, isPhone, readQr } from '../lib/upi.js';
 
 export const APP_NAME = { phonepe: 'PhonePe', gpay: 'Google Pay' };
 
@@ -39,9 +39,20 @@ export default function UpiPay({ shop, method, amount, note }) {
         <>
           <p className="text-sm">Pay <strong>{rupee(amount)}</strong> to <strong>{payee.pn || shop.name}</strong></p>
           <p className="mt-1 text-xs text-ink-500">{payee.pa} <button type="button" className="font-semibold text-brand-600" onClick={copy}>{copied ? 'Copied ✓' : 'Copy'}</button></p>
-          {isPhone()
-            ? <a className="btn mt-3 w-full py-3" href={appLink(method, payee, amount, note)}>Open {app} and pay</a>
-            : <p className="mt-2 text-xs text-ink-500">Scan this QR with {app} on your phone.</p>}
+          {isPhone() && isBusiness(payee) && <a className="btn mt-3 w-full py-3" href={appLink(method, payee, amount, note)}>Open {app} and pay</a>}
+          {isPhone() && !isBusiness(payee) && (
+            <div className="mt-3 rounded-xl bg-ink-50 p-3 text-left">
+              <p className="text-sm font-semibold">Pay from this phone in 3 steps</p>
+              <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-ink-700">
+                <li>Save the QR using the button below.</li>
+                <li>Open {app}, tap <strong>Scan</strong>, then pick the saved QR from your gallery.</li>
+                <li>Pay, come back here and enter the transaction ID.</li>
+              </ol>
+              {qr && <a className="btn mt-3 w-full py-3" href={qr} download={`pay-${Math.round(amount)}-rupees.png`}>⬇️ Save QR ({rupee(amount)})</a>}
+              <p className="mt-2 text-xs text-ink-500">Or copy the UPI ID above and send {rupee(amount)} to it in {app}.</p>
+            </div>
+          )}
+          {!isPhone() && <p className="mt-2 text-xs text-ink-500">Scan this QR with {app} on your phone.</p>}
         </>
       )}
       {qr && (

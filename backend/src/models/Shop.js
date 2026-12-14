@@ -21,6 +21,8 @@ const shopSchema = new mongoose.Schema(
     qrPhonePe: String, // uploaded image path
     qrGPay: String,
     upiId: String,
+    rzpKeyId: String, // the shop's own Razorpay keys (optional): money goes straight to the shop
+    rzpSecret: { type: String, select: false }, // encrypted
     deliveryRadiusKm: { type: Number, default: 3, min: 0, max: 100 }, // farthest home delivery distance; 0 = pickup only
     deliveryMode: { type: String, enum: ['pickup', 'delivery', 'both'], default: 'both' },
     perKmRate: { type: Number, default: 0, min: 0, max: 1000 }, // Rs per km beyond the first free km

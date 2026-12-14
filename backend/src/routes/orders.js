@@ -8,6 +8,8 @@ import { requireAuth, requireRole } from '../middleware/auth.js';
 import { sendSms } from '../sms.js';
 import { distanceKm } from '../geo.js';
 import { options, feeFor } from '../delivery.js';
+import { call, signatureOk } from '../razorpay.js';
+import { markPaid, shopKeys, syncPayment } from '../payments.js';
 import { access } from '../subscription.js';
 import { parseUnit, formatAmount, money, MIN, MAX } from '../measure.js';
 
@@ -23,7 +25,7 @@ const code = (o) => `#${String(o._id).slice(-6).toUpperCase()}`;
 const payLine = (o) =>
   o.paymentMethod === 'cod'
     ? `OFFLINE - cash ${o.fulfilment === 'pickup' ? 'at shop' : 'on delivery'} (${o.paymentStatus})`
-    : `ONLINE - ${o.paymentMethod === 'gpay' ? 'Google Pay' : 'PhonePe'} Txn ${o.paymentRef || '-'} (${o.paymentStatus})`;
+    : `ONLINE - ${o.paymentMethod === 'online' ? 'Razorpay' : o.paymentMethod === 'gpay' ? 'Google Pay' : 'PhonePe'} Txn ${o.paymentRef || '-'} (${o.paymentStatus})`;
 
 // Message sent to the customer for each stage
 function customerMessage(order, shopName) {
@@ -54,7 +56,7 @@ router.post('/', requireRole('customer'), async (req, res, next) => {
     const { shopId, items = [], fulfilment, paymentMethod, paymentRef = '', deliveryAddress = '' } = req.body;
     const errors = {};
     if (!['delivery', 'pickup'].includes(fulfilment)) errors.fulfilment = 'Choose home delivery or self pickup';
-    if (!['phonepe', 'gpay', 'cod'].includes(paymentMethod)) errors.paymentMethod = 'Select a payment method';
+    if (!['phonepe', 'gpay', 'cod', 'online'].includes(paymentMethod)) errors.paymentMethod = 'Select a payment method';
     if (fulfilment === 'delivery' && !deliveryAddress.trim()) errors.deliveryAddress = 'Delivery address is required';
     if (!items.length) errors.items = 'Your cart is empty';
     if (Object.keys(errors).length) return res.status(400).json({ message: 'Please fix the highlighted fields', errors });
@@ -64,6 +66,7 @@ router.post('/', requireRole('customer'), async (req, res, next) => {
     if (!access(shop).live) return res.status(400).json({ message: 'This shop is not available right now' });
     if (!shop.isOpen) return res.status(400).json({ message: 'This shop is currently closed' });
 
+    if (paymentMethod === 'online' && !shop.rzpKeyId) return res.status(400).json({ message: 'This shop does not accept card / online payment yet' });
     const opt = options(shop);
     let deliveryFee = 0;
     let away;
@@ -97,7 +100,7 @@ router.post('/', requireRole('customer'), async (req, res, next) => {
     const order = await Order.create({
       customer: req.user._id, shop: shop._id, items: lines, total, fulfilment, paymentMethod,
       deliveryFee, ...(away !== undefined && { distanceKm: +away.toFixed(1) }),
-      paymentRef: paymentMethod === 'cod' ? '' : String(paymentRef).trim(),
+      paymentRef: ['cod', 'online'].includes(paymentMethod) ? '' : String(paymentRef).trim(),
       ...(fulfilment === 'delivery' && { deliveryAddress: deliveryAddress.trim(), deliveryLocation: req.user.location }),
       history: [{ status: 'placed' }],
       customerInfo: { firstName: req.user.firstName, lastName: req.user.lastName, mobile: req.user.mobile, email: req.user.email },
@@ -140,13 +143,14 @@ router.get('/', async (req, res, next) => {
 
 router.get('/:id', async (req, res, next) => {
   try {
-    const order = await Order.findById(req.params.id).populate(populate).lean();
+    let order = await Order.findById(req.params.id).populate(populate).lean();
     if (!order) return res.status(404).json({ message: 'Order not found' });
     const shop = req.user.role === 'owner' ? await Shop.findOne({ owner: req.user._id }) : null;
     const allowed = req.user.role === 'customer'
       ? String(order.customer?._id) === String(req.user._id)
       : String(order.shop._id) === String(shop?._id);
     if (!allowed) return res.status(403).json({ message: 'Not your order' });
+    if (await syncPayment(order)) order = await Order.findById(req.params.id).populate(populate).lean();
     res.json({ order });
   } catch (e) { next(e); }
 });
@@ -167,6 +171,36 @@ router.patch('/:id/ref', requireRole('customer'), async (req, res, next) => {
     await Notification.create({ user: shop.owner, order: order._id, title: `Payment sent for ${code(order)}`, body });
     sendSms(shop.mobile, `KiranaWala: ${body}`);
     res.json({ order });
+  } catch (e) { next(e); }
+});
+
+// Online payment through the shop's Razorpay account: step 1, open a payment for this order
+router.post('/:id/razorpay', requireRole('customer'), async (req, res, next) => {
+  try {
+    const order = await Order.findOne({ _id: req.params.id, customer: req.user._id, paymentMethod: 'online', paymentStatus: { $ne: 'paid' }, status: { $ne: 'cancelled' } });
+    if (!order) return res.status(400).json({ message: 'This order cannot be paid online' });
+    const k = await shopKeys(order.shop);
+    if (!k) return res.status(400).json({ message: 'This shop has switched off online payment' });
+    if (await syncPayment(order)) return res.json({ paid: true });
+    const amount = Math.round(order.total * 100); // paise
+    if (!order.rzpOrderId) {
+      order.rzpOrderId = (await call(k.keyId, k.secret, '/orders', { amount, currency: 'INR', receipt: String(order._id), payment_capture: 1 })).id;
+      await order.save();
+    }
+    res.json({ keyId: k.keyId, rzpOrderId: order.rzpOrderId, amount, shopName: k.shop.name, prefill: { name: `${req.user.firstName} ${req.user.lastName}`, email: req.user.email, contact: req.user.mobile } });
+  } catch (e) { next(e); }
+});
+
+// step 2: the payment window returns a signature, which proves the payment is genuine
+router.post('/:id/razorpay/verify', requireRole('customer'), async (req, res, next) => {
+  try {
+    const { razorpay_payment_id: paymentId = '', razorpay_signature: signature = '' } = req.body;
+    const order = await Order.findOne({ _id: req.params.id, customer: req.user._id }).lean();
+    const k = order?.rzpOrderId && await shopKeys(order.shop);
+    if (!k || !signatureOk(order.rzpOrderId, paymentId, signature, k.secret))
+      return res.status(400).json({ message: 'The payment could not be verified. If money was deducted, contact the shop.' });
+    await markPaid(order._id, String(paymentId));
+    res.json({ paid: true });
   } catch (e) { next(e); }
 });
 

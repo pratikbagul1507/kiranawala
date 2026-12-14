@@ -20,8 +20,9 @@ const orderSchema = new mongoose.Schema(
     deliveryFee: { type: Number, default: 0 }, // already included in total
     distanceKm: Number,
     fulfilment: { type: String, enum: ['delivery', 'pickup'], default: 'delivery' },
-    paymentMethod: { type: String, enum: ['phonepe', 'gpay', 'cod'], required: true },
+    paymentMethod: { type: String, enum: ['phonepe', 'gpay', 'cod', 'online'], required: true },
     paymentRef: { type: String, trim: true, default: '' },
+    rzpOrderId: String,
     paymentStatus: { type: String, enum: ['pending', 'partial', 'paid'], default: 'pending' },
     amountPaid: { type: Number, default: 0 },
     payments: [{ amount: Number, note: String, at: { type: Date, default: Date.now }, _id: false }],

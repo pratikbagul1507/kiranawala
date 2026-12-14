@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import OrderActions from '../components/OrderActions.jsx';
 import DeliverySettings from '../components/DeliverySettings.jsx';
+import PaymentSettings from '../components/PaymentSettings.jsx';
 import { api, rupee, paymentText } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { StatusBadge } from './OrderDetail.jsx';
@@ -25,6 +26,7 @@ export default function OwnerOrders() {
         </div>
       </header>
       <DeliverySettings />
+      <PaymentSettings />
       {!orders ? <p className="mt-6 text-ink-500">Loading…</p> : orders.length === 0 ? <p className="mt-8 text-ink-500">No orders yet.</p> : (
         <ul className="mt-6 space-y-3">
           {orders.map((o) => (

@@ -13,13 +13,15 @@ export function parseUpi(text = '') {
 }
 
 // Reads the UPI details out of the shop's QR picture. Returns null if it cannot be read.
-export async function readQr(file) {
+export const readQr = (file) => readQrUrl(img(file));
+
+export async function readQrUrl(url) {
   try {
     const image = await new Promise((resolve, reject) => {
       const i = new Image();
       i.onload = () => resolve(i);
       i.onerror = reject;
-      i.src = img(file);
+      i.src = url;
     });
     const { default: jsQR } = await import('jsqr'); // loaded only when someone pays online
     for (const side of [1000, 600, 1600]) { // some posters read better at another size

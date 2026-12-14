@@ -60,14 +60,14 @@ export default function Cart() {
         shopId: cart.shop._id, fulfilment, paymentMethod: method, deliveryAddress: address,
         items: list.map((i) => ({ productId: i._id, qty: i.qty, amount: i.amount })),
       } });
-      clear(); nav(`/orders/${order._id}`, { replace: true, state: { placed: true } });
+      clear(); nav(`/orders/${order._id}`, { replace: true, state: { placed: true, payNow: method === 'online' } });
       // online payment on a phone: go straight into PhonePe / Google Pay (the order page has the button too)
       if (method !== 'cod' && isBusiness(payee) && isPhone()) window.location.href = appLink(method, payee, order.total, `KiranaWala order #${order._id.slice(-6).toUpperCase()}`);
     } catch (err) { setErrors({ ...err.errors, form: err.message }); }
     setBusy(false);
   };
 
-  const methods = [['phonepe', 'PhonePe', '📱'], ['gpay', 'Google Pay', '💳'], ['cod', fulfilment === 'pickup' ? 'Cash at shop' : 'Cash on delivery', '💵']];
+  const methods = [...(shop?.rzpKeyId ? [['online', 'Online: UPI, QR, debit or credit card', '💳']] : [['phonepe', 'PhonePe', '📱'], ['gpay', 'Google Pay', '💳']]), ['cod', fulfilment === 'pickup' ? 'Cash at shop' : 'Cash on delivery', '💵']];
   const option = (checked, disabled) => `flex items-start gap-3 rounded-xl border p-3 ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} ${checked ? 'border-brand-500 bg-brand-50' : 'border-ink-100'}`;
 
   return (
@@ -145,7 +145,7 @@ export default function Cart() {
             </label>
           ))}
           {errors.paymentMethod && <p className="err" role="alert">{errors.paymentMethod}</p>}
-          {method && method !== 'cod' && (
+          {method && method !== 'cod' && method !== 'online' && (
             <p role="status" className="rounded-lg bg-ink-50 p-3 text-sm text-ink-700">
               {!shop || payee === undefined ? 'Checking the shop\'s QR…'
                 : isBusiness(payee) && isPhone() ? `Your order is placed and ${APP_NAME[method]} opens with ${rupee(grand)} filled in.`
@@ -155,7 +155,7 @@ export default function Cart() {
           )}
         </fieldset>
         {errors.form && <p role="alert" className="alert alert-error">{errors.form}</p>}
-        <button className="btn w-full py-3 text-base" onClick={place} disabled={busy}>{busy ? 'Placing order…' : method && method !== 'cod' ? `Pay ${rupee(grand)} with ${APP_NAME[method]}` : `Place order · ${rupee(grand)}`}</button>
+        <button className="btn w-full py-3 text-base" onClick={place} disabled={busy}>{busy ? 'Placing order…' : method && method !== 'cod' ? `Pay ${rupee(grand)}${APP_NAME[method] ? ` with ${APP_NAME[method]}` : ''}` : `Place order · ${rupee(grand)}`}</button>
       </aside>
     </section>
   );

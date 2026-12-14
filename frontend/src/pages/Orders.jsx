@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import { api, rupee } from '../lib/api.js';
 import { StatusBadge } from './OrderDetail.jsx';
 
 export default function Orders() {
   const [orders, setOrders] = useState(null);
+  const { state } = useLocation();
   useEffect(() => { api('/orders').then((d) => setOrders(d.orders)).catch(() => setOrders([])); }, []);
   return (
     <section className="mx-auto max-w-3xl px-4 py-8" aria-labelledby="o-t">
       <Seo title="My orders" noindex />
       <h1 id="o-t" className="text-2xl font-bold">My orders</h1>
+      {state?.paid && <p role="status" className="alert alert-success mt-4">✅ Payment successful! The shop has been told. Track your order below.</p>}
       {!orders ? <p className="mt-6 text-ink-500">Loading…</p> : orders.length === 0 ? (
         <p className="mt-6 text-ink-500">No orders yet. <Link to="/shops" className="font-semibold text-brand-600">Browse shops</Link></p>
       ) : (
@@ -20,7 +22,7 @@ export default function Orders() {
               <article className="flex flex-wrap items-center justify-between gap-2">
                 <div><h2 className="font-semibold">{o.shop.name}</h2>
                   <p className="text-xs text-ink-500"><time dateTime={o.createdAt}>{new Date(o.createdAt).toLocaleString('en-IN')}</time> · {o.items.length} item(s) · {o.fulfilment === 'pickup' ? 'Self pickup' : 'Home delivery'}</p></div>
-                <div className="text-right"><p className="font-bold">{rupee(o.total)}</p><StatusBadge status={o.status} /></div>
+                <div className="text-right"><p className="font-bold">{rupee(o.total)}</p><StatusBadge status={o.status} />{o.paymentStatus === 'paid' && <span className="chip ml-1 bg-green-100 text-green-700">Paid</span>}</div>
               </article></Link></li>
           ))}
         </ul>

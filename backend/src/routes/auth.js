@@ -11,6 +11,7 @@ import { upload } from '../middleware/upload.js';
 import { requireAuth, guestOnly, setSession, COOKIE, cookieOptions } from '../middleware/auth.js';
 import { validateRegistration } from '../validate.js';
 import { readDelivery } from '../delivery.js';
+import { readKeys } from '../razorpay.js';
 import { HASH_COST, needsRehash } from '../hash.js';
 
 const router = Router();
@@ -33,9 +34,12 @@ async function register(req, res, role) {
   const b = req.body;
   const errors = validateRegistration(b, role);
   let delivery = {};
+  let keys = {};
   if (role === 'owner') {
     const d = readDelivery(b);
     if (d.errors) Object.assign(errors, d.errors); else delivery = d.values;
+    const k = await readKeys(b);
+    if (k.errors) Object.assign(errors, k.errors); else keys = k.values;
     if (!req.files?.qrPhonePe?.[0]) errors.qrPhonePe = 'PhonePe QR image is required';
     if (!req.files?.qrGPay?.[0]) errors.qrGPay = 'Google Pay QR image is required';
   }
@@ -72,6 +76,7 @@ async function register(req, res, role) {
       mobile: user.mobile,
       location: { lat: +b.lat, lng: +b.lng },
       ...delivery,
+      ...keys,
       image: req.files.shopImage?.[0]?.filename,
       qrPhonePe: req.files.qrPhonePe[0].filename,
       qrGPay: req.files.qrGPay[0].filename,

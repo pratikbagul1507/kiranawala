@@ -48,7 +48,12 @@ export default function Cart() {
     if (!fulfilment) e.fulfilment = 'Choose home delivery or self pickup';
     if (!method) e.paymentMethod = 'Select a payment method';
     if (fulfilment === 'delivery' && !address.trim()) e.deliveryAddress = 'Delivery address is required';
-    setErrors(e); if (Object.keys(e).length) return;
+    const missing = Object.values(e);
+    setErrors(missing.length ? { ...e, form: missing.join('. ') } : {});
+    if (missing.length) { // the choice may be off-screen: bring it into view
+      document.getElementById(e.fulfilment || e.deliveryAddress ? 'step-how' : 'step-pay')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     setBusy(true);
     try {
       const { order } = await api('/orders', { method: 'POST', body: {
@@ -104,7 +109,7 @@ export default function Cart() {
       <aside className="space-y-4 lg:col-span-2" aria-label="Delivery and payment">
         <fieldset className="card space-y-3 p-5">
           <legend className="sr-only">How will you get your order?</legend>
-          <h2 className="font-bold">1. How will you get it?</h2>
+          <h2 id="step-how" className="font-bold">1. How will you get it?</h2>
           {(!shop || opt.pickup) && <label className={option(fulfilment === 'pickup')}>
             <input type="radio" name="how" className="mt-1" checked={fulfilment === 'pickup'} onChange={() => { setFulfilment('pickup'); clearError('fulfilment'); }} />
             <span><strong>🚶 I will collect it myself</strong><span className="block text-xs text-ink-500">We will notify you when it is ready.</span></span>
@@ -133,7 +138,7 @@ export default function Cart() {
 
         <fieldset className="card space-y-3 p-5">
           <legend className="sr-only">Payment method</legend>
-          <h2 className="font-bold">2. Pay with</h2>
+          <h2 id="step-pay" className="font-bold">2. Pay with</h2>
           {methods.map(([k, l, ic]) => (
             <label key={k} className={option(method === k)}>
               <input type="radio" name="pay" className="mt-1" checked={method === k} onChange={() => { setMethod(k); clearError('paymentMethod'); }} /> <span aria-hidden="true">{ic}</span> {l}

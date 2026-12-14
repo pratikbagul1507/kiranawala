@@ -40,6 +40,7 @@ export default function OwnerOrders() {
                   {o.cancelReason && <p className="mt-1 text-xs text-red-600">Cancelled by {o.cancelledBy}: {o.cancelReason}</p>}
                 </div>
                 <div className="text-right"><p className="font-bold">{rupee(o.total)}</p><StatusBadge status={o.status} />
+                  {o.status !== 'cancelled' && <p className="mt-1"><span className={`chip ${o.paymentStatus === 'paid' ? 'bg-green-100 text-green-700' : o.paymentProof?.status === 'submitted' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-700'}`}>{o.paymentStatus === 'paid' ? 'Paid ✓' : o.paymentProof?.status === 'submitted' ? 'Check payment' : 'Payment pending'}</span></p>}
                   <p className="mt-2"><Link to={`/orders/${o._id}`} className="text-xs font-semibold text-brand-600">View details →</Link></p></div>
               </div>
               <ProofCheck order={o} onDone={load} />

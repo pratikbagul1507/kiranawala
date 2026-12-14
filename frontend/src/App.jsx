@@ -21,6 +21,7 @@ const MyLocation = lazyPage(() => import('./pages/MyLocation.jsx'));
 const BillBook = lazyPage(() => import('./pages/BillBook.jsx'));
 const AdminDashboard = lazyPage(() => import('./pages/AdminDashboard.jsx'));
 const Subscription = lazyPage(() => import('./pages/Subscription.jsx'));
+const OwnerPayments = lazyPage(() => import('./pages/OwnerPayments.jsx'));
 const OwnerCatalog = lazyPage(() => import('./pages/OwnerCatalog.jsx'));
 const NotFound = lazyPage(() => import('./pages/NotFound.jsx'));
 const ProductForm = lazyPage(() => import('./pages/ProductForm.jsx'));
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/owner/subscription" element={<Subscription />} />
           <Route element={<OpenShopRoute />}>
             <Route path="/owner" element={<OwnerOrders />} />
+            <Route path="/owner/payments" element={<OwnerPayments />} />
             <Route path="/owner/products" element={<OwnerProducts />} />
             <Route path="/owner/catalog" element={<OwnerCatalog />} />
             <Route path="/owner/products/new" element={<ProductForm />} />

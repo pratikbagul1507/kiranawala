@@ -7,6 +7,7 @@ import Logo from './Logo.jsx';
 import { LANGUAGES } from '../lib/lang.js';
 import { api } from '../lib/api.js';
 import NotificationBell from './NotificationBell.jsx';
+import PaymentsBadge from './PaymentsBadge.jsx';
 
 export default function Layout() {
   const { user, logout, refresh } = useAuth();
@@ -32,6 +33,7 @@ export default function Layout() {
             </>}
             {user?.role === 'owner' && <>
               <li><NavLink to="/owner" end className={link}>Orders</NavLink></li>
+              <li><NavLink to="/owner/payments" className={link}>💰 Payments<PaymentsBadge /></NavLink></li>
               <li><NavLink to="/owner/products" className={link}>Products</NavLink></li>
               <li><NavLink to="/owner/catalog" className={link}>➕ Add items</NavLink></li>
             </>}

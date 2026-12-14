@@ -214,6 +214,18 @@ router.post('/:id/proof/:decision', requireRole('owner'), async (req, res, next)
   } catch (e) { next(e); }
 });
 
+// Owner: every payment waiting to be checked, oldest first
+router.get('/payments/pending', requireRole('owner'), async (req, res, next) => {
+  try {
+    const shop = await Shop.findOne({ owner: req.user._id }).lean();
+    const list = await Order.find({ shop: shop._id, 'paymentProof.status': 'submitted', paymentStatus: { $ne: 'paid' } }).sort({ 'paymentProof.at': 1 }).lean();
+    res.json({ orders: list.map((o) => ({
+      _id: o._id, total: o.total, customerName: `${o.customerInfo?.firstName || ''} ${o.customerInfo?.lastName || ''}`.trim(),
+      utr: o.paymentProof.utr, image: o.paymentProof.image, warning: o.paymentProof.warning, sentAt: o.paymentProof.at, cancelled: o.status === 'cancelled',
+    })) });
+  } catch (e) { next(e); }
+});
+
 // Customer cancels an order (reason required); the owner is told why
 router.patch('/:id/cancel', requireRole('customer'), async (req, res, next) => {
   try {

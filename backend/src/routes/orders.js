@@ -16,7 +16,7 @@ router.use(requireAuth);
 router.use((req, res, next) => (req.user.role === 'admin' ? res.status(403).json({ message: 'Not available for admin' }) : next()));
 
 const populate = [
-  { path: 'shop', select: 'name slug address mobile email location qrPhonePe qrGPay' },
+  { path: 'shop', select: 'name slug address mobile email location qrPhonePe qrGPay upiId' },
   { path: 'customer', select: 'firstName lastName mobile email' },
 ];
 const code = (o) => `#${String(o._id).slice(-6).toUpperCase()}`;
@@ -151,6 +151,25 @@ router.get('/:id', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
+// Customer paid in PhonePe / Google Pay and sends the transaction ID; the owner is told to check it
+router.patch('/:id/ref', requireRole('customer'), async (req, res, next) => {
+  try {
+    const paymentRef = String(req.body.paymentRef || '').trim().slice(0, 40);
+    if (paymentRef.length < 6) return res.status(400).json({ message: 'Enter the transaction ID shown in the payment app' });
+    const order = await Order.findOneAndUpdate(
+      { _id: req.params.id, customer: req.user._id, paymentMethod: { $ne: 'cod' }, paymentStatus: { $ne: 'paid' }, status: { $ne: 'cancelled' } },
+      { paymentRef },
+      { returnDocument: 'after' }
+    );
+    if (!order) return res.status(400).json({ message: 'The transaction ID cannot be changed for this order' });
+    const shop = await Shop.findById(order.shop);
+    const body = `${req.user.firstName} ${req.user.lastName} says Rs ${order.total} is paid for order ${code(order)}. Txn ${paymentRef}. Please check it in your payment app.`;
+    await Notification.create({ user: shop.owner, order: order._id, title: `Payment sent for ${code(order)}`, body });
+    sendSms(shop.mobile, `KiranaWala: ${body}`);
+    res.json({ order });
+  } catch (e) { next(e); }
+});
+
 // Customer cancels an order (reason required); the owner is told why
 router.patch('/:id/cancel', requireRole('customer'), async (req, res, next) => {
   try {
@@ -164,7 +183,7 @@ router.patch('/:id/cancel', requireRole('customer'), async (req, res, next) => {
     if (!order) return res.status(400).json({ message: 'This order can no longer be cancelled' });
     const shop = await Shop.findById(order.shop);
     const name = `${req.user.firstName} ${req.user.lastName}`;
-    const refund = order.paymentMethod !== 'cod' ? ` Paid online (Txn ${order.paymentRef}) - check and refund.` : '';
+    const refund = order.paymentMethod !== 'cod' && order.paymentRef ? ` Paid online (Txn ${order.paymentRef}) - check and refund.` : '';
     const body = `${name} (${req.user.mobile}) cancelled order ${code(order)} of Rs ${order.total}. Reason: ${reason}.${refund}`;
     await Notification.create({ user: shop.owner, order: order._id, title: `Order ${code(order)} cancelled`, body });
     sendSms(shop.mobile, `KiranaWala: ${body}`);

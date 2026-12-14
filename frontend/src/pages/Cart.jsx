@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { APP_NAME, useUpiPayee } from '../components/UpiPay.jsx';
+import { appLink, isPhone } from '../lib/upi.js';
 import { Link, useNavigate } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import { useCart } from '../context/CartContext.jsx';
@@ -16,12 +18,12 @@ export default function Cart() {
   const nav = useNavigate();
   const [fulfilment, setFulfilment] = useState('');
   const [method, setMethod] = useState('');
-  const [ref, setRef] = useState('');
   const [address, setAddress] = useState(user.address || '');
   const [shop, setShop] = useState(null);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
 
+  const { payee, file: qrFile } = useUpiPayee(shop, method); // read the QR now, so paying starts instantly
   const slug = cart.shop?.slug;
   useEffect(() => { if (slug) api(`/shops/${slug}`).then((d) => setShop(d.shop)).catch(() => {}); }, [slug]);
 
@@ -46,20 +48,20 @@ export default function Cart() {
     if (!fulfilment) e.fulfilment = 'Choose home delivery or self pickup';
     if (!method) e.paymentMethod = 'Select a payment method';
     if (fulfilment === 'delivery' && !address.trim()) e.deliveryAddress = 'Delivery address is required';
-    if (method && method !== 'cod' && !ref.trim()) e.paymentRef = 'Enter the UPI transaction ID after paying';
     setErrors(e); if (Object.keys(e).length) return;
     setBusy(true);
     try {
       const { order } = await api('/orders', { method: 'POST', body: {
-        shopId: cart.shop._id, fulfilment, paymentMethod: method, paymentRef: ref, deliveryAddress: address,
+        shopId: cart.shop._id, fulfilment, paymentMethod: method, deliveryAddress: address,
         items: list.map((i) => ({ productId: i._id, qty: i.qty, amount: i.amount })),
       } });
       clear(); nav(`/orders/${order._id}`, { replace: true, state: { placed: true } });
+      // online payment on a phone: go straight into PhonePe / Google Pay (the order page has the button too)
+      if (method !== 'cod' && payee && isPhone()) window.location.href = appLink(method, payee, order.total, `KiranaWala order #${order._id.slice(-6).toUpperCase()}`);
     } catch (err) { setErrors({ ...err.errors, form: err.message }); }
     setBusy(false);
   };
 
-  const qrFile = shop && (method === 'phonepe' ? shop.qrPhonePe : shop.qrGPay);
   const methods = [['phonepe', 'PhonePe', '📱'], ['gpay', 'Google Pay', '💳'], ['cod', fulfilment === 'pickup' ? 'Cash at shop' : 'Cash on delivery', '💵']];
   const option = (checked, disabled) => `flex items-start gap-3 rounded-xl border p-3 ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} ${checked ? 'border-brand-500 bg-brand-50' : 'border-ink-100'}`;
 
@@ -139,17 +141,16 @@ export default function Cart() {
           ))}
           {errors.paymentMethod && <p className="err" role="alert">{errors.paymentMethod}</p>}
           {method && method !== 'cod' && (
-            <div className="rounded-lg bg-ink-50 p-4 text-center">
-              <p className="text-sm">Scan &amp; pay <strong>{rupee(grand)}</strong> to <strong>{cart.shop.name}</strong></p>
-              {qrFile ? <img src={img(qrFile)} alt={`${method === 'phonepe' ? 'PhonePe' : 'Google Pay'} QR code of ${cart.shop.name}`} className="mx-auto mt-3 max-h-64 rounded-lg border bg-white" />
-                : <p className="mt-3 text-sm text-ink-500">{shop ? 'This shop has not uploaded a QR. Choose cash.' : 'Loading QR…'}</p>}
-              <input className={`input mt-3 ${errors.paymentRef ? 'input-error' : ''}`} placeholder="UPI transaction ID" aria-label="UPI transaction ID" value={ref} onChange={(e) => { setRef(e.target.value); clearError('paymentRef'); }} />
-              {errors.paymentRef && <p className="err" role="alert">{errors.paymentRef}</p>}
-            </div>
+            <p role="status" className="rounded-lg bg-ink-50 p-3 text-sm text-ink-700">
+              {!shop || payee === undefined ? 'Checking the shop\'s QR…'
+                : payee && isPhone() ? `Your order is placed and ${APP_NAME[method]} opens with ${rupee(grand)} filled in.`
+                : payee || qrFile ? 'Your order is placed first; then scan the shop\'s QR on the next page to pay.'
+                : `This shop has not uploaded a ${APP_NAME[method]} QR. Please choose cash.`}
+            </p>
           )}
         </fieldset>
         {errors.form && <p role="alert" className="alert alert-error">{errors.form}</p>}
-        <button className="btn w-full py-3 text-base" onClick={place} disabled={busy}>{busy ? 'Placing order…' : `Place order · ${rupee(grand)}`}</button>
+        <button className="btn w-full py-3 text-base" onClick={place} disabled={busy}>{busy ? 'Placing order…' : method && method !== 'cod' ? `Pay ${rupee(grand)} with ${APP_NAME[method]}` : `Place order · ${rupee(grand)}`}</button>
       </aside>
     </section>
   );

@@ -5,6 +5,7 @@ import ViewMap from '../components/ViewMap.jsx';
 import OrderActions from '../components/OrderActions.jsx';
 import CancelOrder from '../components/CancelOrder.jsx';
 import PaymentBox from '../components/PaymentBox.jsx';
+import PayNow from '../components/PayNow.jsx';
 import { api, rupee, stepsFor, STATUS_LABEL, paymentText, whatsappLink, orderText } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -53,6 +54,7 @@ export default function OrderDetail() {
             {order.cancelReason && <> Reason: {order.cancelReason}</>}
           </p>
         )}
+        {!owner && order.paymentMethod !== 'cod' && order.paymentStatus !== 'paid' && order.status !== 'cancelled' && <PayNow order={order} onDone={load} />}
         {!owner && ['placed', 'accepted', 'packed', 'ready'].includes(order.status) && <CancelOrder orderId={order._id} onDone={load} />}
 
         {owner && c && (

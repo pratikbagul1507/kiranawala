@@ -1,0 +1,51 @@
+// Opening PhonePe / Google Pay with the payee and amount filled in, using the shop's own payment QR.
+import { img } from './api.js';
+
+export const isAndroid = () => /Android/i.test(navigator.userAgent);
+export const isIos = () => /iPhone|iPad|iPod/i.test(navigator.userAgent);
+export const isPhone = () => isAndroid() || isIos();
+
+// The text inside a UPI QR looks like: upi://pay?pa=name@bank&pn=Shop%20Name
+export function parseUpi(text = '') {
+  if (!/^upi:\/\/pay\?/i.test(text.trim())) return null;
+  const params = Object.fromEntries(new URLSearchParams(text.trim().slice(text.indexOf('?') + 1)));
+  return /^[\w.\-]+@[\w.\-]+$/.test(params.pa || '') ? params : null;
+}
+
+// Reads the UPI details out of the shop's QR picture. Returns null if it cannot be read.
+export async function readQr(file) {
+  try {
+    const image = await new Promise((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = reject;
+      i.src = img(file);
+    });
+    const { default: jsQR } = await import('jsqr'); // loaded only when someone pays online
+    for (const side of [1000, 600, 1600]) { // some posters read better at another size
+      const scale = Math.min(1, side / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const found = jsQR(data, width, height);
+      if (found) return parseUpi(found.data);
+    }
+  } catch { /* fall back to showing the QR */ }
+  return null;
+}
+
+// Link that opens the chosen app. `method` is 'phonepe' or 'gpay'.
+export function appLink(method, payee, amount, note) {
+  const { sign, ...rest } = payee; // a signature made for the QR is not valid once an amount is added
+  const all = { ...rest, am: Number(amount).toFixed(2), cu: 'INR', tn: note };
+  const query = Object.entries(all).map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, '@')}`).join('&');
+  if (isAndroid()) {
+    const app = method === 'gpay' ? 'com.google.android.apps.nbu.paisa.user' : 'com.phonepe.app';
+    return `intent://pay?${query}#Intent;scheme=upi;package=${app};end`;
+  }
+  if (isIos()) return `${method === 'gpay' ? 'tez://upi/pay' : 'phonepe://pay'}?${query}`;
+  return `upi://pay?${query}`;
+}

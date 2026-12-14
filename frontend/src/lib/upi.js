@@ -37,11 +37,24 @@ export async function readQr(file) {
   return null;
 }
 
+// The payee's details plus the amount of this order, as used in both the app link and the QR.
+function payQuery(payee, amount, note) {
+  const rest = { ...payee };
+  // a signature made for the original QR is not valid once an amount is added
+  if (rest.sign) { delete rest.sign; delete rest.mode; delete rest.orgid; }
+  const all = { ...rest, am: Number(amount).toFixed(2), cu: 'INR', tn: note };
+  return Object.entries(all).map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, '@')}`).join('&');
+}
+
+// A QR picture that already contains the amount: scanning it fills in the rupees in any UPI app.
+export async function amountQr(payee, amount, note) {
+  const { default: QRCode } = await import('qrcode');
+  return QRCode.toDataURL(`upi://pay?${payQuery(payee, amount, note)}`, { width: 600, margin: 2, errorCorrectionLevel: 'M' });
+}
+
 // Link that opens the chosen app. `method` is 'phonepe' or 'gpay'.
 export function appLink(method, payee, amount, note) {
-  const { sign, ...rest } = payee; // a signature made for the QR is not valid once an amount is added
-  const all = { ...rest, am: Number(amount).toFixed(2), cu: 'INR', tn: note };
-  const query = Object.entries(all).map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, '@')}`).join('&');
+  const query = payQuery(payee, amount, note);
   if (isAndroid()) {
     const app = method === 'gpay' ? 'com.google.android.apps.nbu.paisa.user' : 'com.phonepe.app';
     return `intent://pay?${query}#Intent;scheme=upi;package=${app};end`;

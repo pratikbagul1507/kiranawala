@@ -45,13 +45,13 @@ export default function UpiPay({ shop, method, amount, note }) {
         </>
       )}
       {qr && (
-        <details className="mt-3" open={!isPhone()}>
-          <summary className="cursor-pointer text-xs font-semibold text-brand-600">Show QR code with amount</summary>
+        <div className="mt-3">
+          <p className="text-sm font-semibold">QR for this order — {rupee(amount)}</p>
           <figure>
             <img src={qr} alt={`UPI QR code to pay ${rupee(amount)} to ${payee.pn || shop.name}`} className="mx-auto mt-2 max-h-64 rounded-lg border bg-white" />
             <figcaption className="mt-1 text-xs text-ink-500">Scanning fills in {rupee(amount)} automatically.</figcaption>
           </figure>
-        </details>
+        </div>
       )}
       {/* if the shop's QR could not be read, show their picture as it is */}
       {file && payee === null && (

@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapContainer, Marker, Circle, useMap, useMapEvents } from 'react-leaflet';
-import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import markerIcon from 'leaflet/dist/images/marker-icon.png';
-import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
-import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import MapLayers from './mapLayers.jsx';
+import './pin.js';
 
-L.Icon.Default.mergeOptions({ iconUrl: markerIcon, iconRetinaUrl: markerIcon2x, shadowUrl: markerShadow });
 const INDIA = [22.9734, 78.6569];
 
 function Clicker({ onPick }) { useMapEvents({ click: (e) => onPick(e.latlng.lat, e.latlng.lng) }); return null; }
@@ -42,16 +38,28 @@ export function parseCoords(text) {
   return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
 }
 
-async function searchPlaces(q) {
-  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=6&q=${encodeURIComponent(q)}`);
-  const hits = (await r.json()).map((h) => ({ lat: +h.lat, lng: +h.lon, label: h.display_name }));
-  if (hits.length) return hits;
-  // Second search engine, more forgiving with spellings and partial names
-  const p = await fetch(`https://photon.komoot.io/api/?limit=6&bbox=68,6,98,36&q=${encodeURIComponent(q)}`);
-  return (await p.json()).features.map((f) => ({
-    lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0],
-    label: [f.properties.name, f.properties.street, f.properties.district, f.properties.city, f.properties.state].filter(Boolean).join(', '),
-  }));
+// Searches around the part of the map being looked at first, then the rest of India.
+async function searchPlaces(q, near) {
+  const nom = (extra) => fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=8&q=${encodeURIComponent(q)}${extra}`)
+    .then((r) => r.json()).then((list) => list.map((h) => ({ lat: +h.lat, lng: +h.lon, label: h.display_name }))).catch(() => []);
+  const photon = fetch(`https://photon.komoot.io/api/?limit=8&bbox=68,6,98,36&q=${encodeURIComponent(q)}${near ? `&lat=${near.lat}&lon=${near.lng}` : ''}`)
+    .then((r) => r.json()).then((j) => j.features.map((f) => ({
+      lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0],
+      label: [f.properties.name, f.properties.street, f.properties.district, f.properties.city, f.properties.state].filter(Boolean).join(', '),
+    }))).catch(() => []);
+  const box = near ? `&viewbox=${near.lng - 0.15},${near.lat + 0.15},${near.lng + 0.15},${near.lat - 0.15}&bounded=1` : '';
+  const [local, fuzzy, anywhere] = await Promise.all([near ? nom(box) : [], photon, nom('')]);
+  const seen = new Set();
+  return [...local, ...fuzzy, ...anywhere].filter((h) => {
+    const key = `${h.lat.toFixed(4)},${h.lng.toFixed(4)}`;
+    return !seen.has(key) && seen.add(key);
+  }).slice(0, 10);
+}
+
+// remembers where the map is looking, so search can prefer that area
+function Watch({ view }) {
+  const map = useMapEvents({ moveend: () => { view.current = map.getZoom() >= 11 ? map.getCenter() : null; } });
+  return null;
 }
 
 export default function MapPicker({ value, onChange, error, label = 'Select location on map' }) {
@@ -62,6 +70,7 @@ export default function MapPicker({ value, onChange, error, label = 'Select loca
   const [target, setTarget] = useState(value?.lat ? { pos: [value.lat, value.lng], zoom: 17 } : null);
   const [accuracy, setAccuracy] = useState(null);
   const latest = useRef(0);
+  const view = useRef(value?.lat ? { lat: value.lat, lng: value.lng } : null);
   const pos = value?.lat ? [value.lat, value.lng] : null;
 
   // Pin appears immediately; the address is filled in afterwards
@@ -84,12 +93,12 @@ export default function MapPicker({ value, onChange, error, label = 'Select loca
     setResults([]);
     const c = parseCoords(q);
     if (c) return pick(c.lat, c.lng, { fly: true });
-    if (/goo\.gl/.test(q)) return setNote('Short links cannot be read. Open the link, then copy the full address-bar URL or the coordinates.');
+    if (/goo\.gl/.test(q)) return setNote('Short links cannot be read. Open that link in your browser, then copy the long address from the address bar and paste it here.');
     setBusy(true);
     try {
-      const hits = await searchPlaces(q);
+      const hits = await searchPlaces(q, view.current);
       setResults(hits);
-      setNote(hits.length ? 'Choose a result, then click the exact spot on the map.' : 'Not found. Search a nearby landmark or area, zoom in and click your exact spot.');
+      setNote(hits.length ? 'Choose a result, then tap the exact spot on the map.' : 'Not on this free map. Find it with the Google Maps button below, or zoom in and tap your exact spot.');
     } catch { setNote('Search failed. Zoom in and click on the map instead.'); }
     setBusy(false);
   };
@@ -114,6 +123,9 @@ export default function MapPicker({ value, onChange, error, label = 'Select loca
           onKeyDown={(e) => e.key === 'Enter' && search(e)} aria-label="Search a place or paste a map link" />
         <button type="button" onClick={search} disabled={busy} className="btn-outline">{busy ? '…' : 'Search'}</button>
       </div>
+      <p className="mt-1 text-xs text-ink-500">
+        Shop not found? <a className="font-semibold text-brand-600 underline" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/${encodeURIComponent(q || 'kirana store')}`}>Find it on Google Maps</a>, tap Share → copy link, then paste it in the box above and press Search.
+      </p>
       {results.length > 0 && (
         <ul className="mt-2 max-h-48 overflow-auto rounded-xl border border-ink-300 bg-white text-sm">
           {results.map((h, i) => <li key={i} className="border-b border-ink-100 last:border-0"><button type="button" className="w-full px-3 py-2 text-left hover:bg-brand-50" onClick={() => choose(h)}>📍 {h.label}</button></li>)}
@@ -122,7 +134,8 @@ export default function MapPicker({ value, onChange, error, label = 'Select loca
       <p className="my-2 text-xs font-medium text-ink-700" role="status">{note || '👆 Or just zoom in and click your exact spot on the map to drop a pin.'}</p>
       <div className={`relative isolate overflow-hidden rounded-xl border ${error ? 'border-red-500' : 'border-ink-300'}`}>
         <MapContainer center={pos || INDIA} zoom={pos ? 17 : 5} style={{ height: 360, cursor: 'crosshair' }} scrollWheelZoom>
-          <MapLayers />
+          <MapLayers onPick={(lat, lng) => pick(lat, lng)} />
+          <Watch view={view} />
           <Clicker onPick={(lat, lng) => pick(lat, lng)} />
           <Flyer target={target} />
           {pos && <Marker position={pos} draggable eventHandlers={{ dragend: (e) => { const p = e.target.getLatLng(); pick(p.lat, p.lng); } }} />}

@@ -1,5 +1,5 @@
 import { MapContainer, Marker, Circle, Popup } from 'react-leaflet';
-import './MapPicker.jsx'; // sets up the marker icons
+import { bluePin } from './pin.js'; // also sets the default red pin
 import MapLayers from './mapLayers.jsx';
 import { FREE_KM } from '../lib/delivery.js';
 
@@ -14,7 +14,7 @@ export default function DeliveryMap({ shop, maxKm = 0, me, height = 260 }) {
         {Number(maxKm) > FREE_KM && <Circle center={[shop.lat, shop.lng]} radius={km * 1000} pathOptions={{ color: '#2563eb', weight: 2, fillOpacity: 0.06 }} />}
         <Circle center={[shop.lat, shop.lng]} radius={FREE_KM * 1000} pathOptions={{ color: '#16a34a', weight: 2, fillOpacity: 0.15 }} />
         <Marker position={[shop.lat, shop.lng]}><Popup>Shop</Popup></Marker>
-        {me?.lat !== undefined && <Marker position={[me.lat, me.lng]}><Popup>You</Popup></Marker>}
+        {me?.lat !== undefined && <Marker position={[me.lat, me.lng]} icon={bluePin}><Popup>You</Popup></Marker>}
       </MapContainer>
     </div>
   );

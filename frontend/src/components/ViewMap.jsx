@@ -1,5 +1,5 @@
 import { MapContainer, Marker, Popup } from 'react-leaflet';
-import './MapPicker.jsx'; // sets up the marker icons
+import './pin.js'; // the map pin
 import MapLayers from './mapLayers.jsx';
 
 export default function ViewMap({ points, height = 260 }) {

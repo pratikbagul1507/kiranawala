@@ -45,7 +45,8 @@ export const paymentText = (o) => {
   const part = o.paymentStatus === 'partial' ? `Half paid: ${rupee(o.amountPaid)} received, ${rupee(Math.round((o.total - o.amountPaid) * 100) / 100)} pending` : '';
   const paid = part || (o.paymentStatus === 'paid' ? 'Paid' : 'Payment pending');
   if (o.paymentMethod === 'cod') return `Offline · Cash ${o.fulfilment === 'pickup' ? 'at shop' : 'on delivery'} · ${paid}`;
-  if (o.paymentMethod === 'online') return `Online (card / UPI) · ${o.paymentStatus === 'paid' ? `Paid ✓ · ${o.paymentRef}` : 'Not paid yet'}`;
+  const proof = o.paymentStatus !== 'paid' && o.paymentProof?.status;
+  if (proof) return `Online · ${proof === 'submitted' ? `Waiting for shop to confirm · UTR ${o.paymentProof.utr}` : 'Payment not accepted by shop'}`;
   return `Online · ${o.paymentMethod === 'gpay' ? 'Google Pay' : 'PhonePe'} · Txn ${o.paymentRef || '-'} · ${part || (o.paymentStatus === 'paid' ? 'Paid' : 'To be verified')}`;
 };
 

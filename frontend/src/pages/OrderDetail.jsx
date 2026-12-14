@@ -6,7 +6,7 @@ import OrderActions from '../components/OrderActions.jsx';
 import CancelOrder from '../components/CancelOrder.jsx';
 import PaymentBox from '../components/PaymentBox.jsx';
 import PayNow from '../components/PayNow.jsx';
-import OnlinePay from '../components/OnlinePay.jsx';
+import ProofCheck from '../components/ProofCheck.jsx';
 import { api, rupee, stepsFor, STATUS_LABEL, paymentText, whatsappLink, orderText } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -55,9 +55,10 @@ export default function OrderDetail() {
             {order.cancelReason && <> Reason: {order.cancelReason}</>}
           </p>
         )}
-        {!owner && ['phonepe', 'gpay'].includes(order.paymentMethod) && order.paymentStatus !== 'paid' && order.status !== 'cancelled' && <PayNow order={order} onDone={load} />}
-        {!owner && order.paymentMethod === 'online' && order.paymentStatus !== 'paid' && order.status !== 'cancelled' && <OnlinePay order={order} onDone={load} />}
+        {!owner && order.paymentMethod !== 'cod' && order.paymentStatus !== 'paid' && order.status !== 'cancelled' && <PayNow order={order} onDone={load} />}
         {!owner && ['placed', 'accepted', 'packed', 'ready'].includes(order.status) && <CancelOrder orderId={order._id} onDone={load} />}
+
+        {owner && <ProofCheck order={order} onDone={load} />}
 
         {owner && c && (
           <section className="card p-5" aria-labelledby="cust-t">

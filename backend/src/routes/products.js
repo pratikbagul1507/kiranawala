@@ -6,7 +6,6 @@ import { upload } from '../middleware/upload.js';
 import { catalogById } from '../catalog.js';
 import { notifyAdmins } from '../subscription.js';
 import { readDelivery } from '../delivery.js';
-import { readKeys } from '../razorpay.js';
 
 const router = Router();
 router.use(requireAuth, requireRole('owner'));
@@ -107,16 +106,6 @@ router.patch('/shop/open', async (req, res, next) => {
     shop.isOpen = !!req.body.isOpen;
     await shop.save();
     res.json({ isOpen: shop.isOpen });
-  } catch (e) { next(e); }
-});
-
-// Online payment keys (both empty = switch Razorpay off)
-router.patch('/shop/payment', async (req, res, next) => {
-  try {
-    const { values, errors } = await readKeys(req.body);
-    if (errors) return res.status(400).json({ message: Object.values(errors)[0], errors });
-    await Shop.updateOne({ owner: req.user._id }, values.rzpKeyId ? values : { $unset: { rzpKeyId: 1, rzpSecret: 1 } });
-    res.json({ rzpKeyId: values.rzpKeyId || '' });
   } catch (e) { next(e); }
 });
 

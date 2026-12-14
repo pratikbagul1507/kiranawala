@@ -20,9 +20,10 @@ const orderSchema = new mongoose.Schema(
     deliveryFee: { type: Number, default: 0 }, // already included in total
     distanceKm: Number,
     fulfilment: { type: String, enum: ['delivery', 'pickup'], default: 'delivery' },
-    paymentMethod: { type: String, enum: ['phonepe', 'gpay', 'cod', 'online'], required: true },
+    paymentMethod: { type: String, enum: ['phonepe', 'gpay', 'cod'], required: true },
     paymentRef: { type: String, trim: true, default: '' },
-    rzpOrderId: String,
+    // what the customer sent after paying by QR; the shop owner accepts or rejects it
+    paymentProof: { utr: String, image: String, status: { type: String, enum: ['submitted', 'accepted', 'rejected'] }, warning: String, reason: String, at: Date },
     paymentStatus: { type: String, enum: ['pending', 'partial', 'paid'], default: 'pending' },
     amountPaid: { type: Number, default: 0 },
     payments: [{ amount: Number, note: String, at: { type: Date, default: Date.now }, _id: false }],
@@ -41,6 +42,8 @@ const orderSchema = new mongoose.Schema(
 );
 
 orderSchema.index({ shop: 1, createdAt: -1 });
+// one UPI transaction can pay only one order
+orderSchema.index({ 'paymentProof.utr': 1 }, { unique: true, partialFilterExpression: { 'paymentProof.utr': { $type: 'string' } } });
 orderSchema.index({ customer: 1, createdAt: -1 });
 
 export default mongoose.model('Order', orderSchema);

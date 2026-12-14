@@ -5,11 +5,12 @@ import Shop from '../models/Shop.js';
 import User from '../models/User.js';
 import Notification from '../models/Notification.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
+import { upload } from '../middleware/upload.js';
+import Upload from '../models/Upload.js';
+import { looksRecent } from '../utr.js';
 import { sendSms } from '../sms.js';
 import { distanceKm } from '../geo.js';
 import { options, feeFor } from '../delivery.js';
-import { call, signatureOk } from '../razorpay.js';
-import { markPaid, shopKeys, syncPayment } from '../payments.js';
 import { access } from '../subscription.js';
 import { parseUnit, formatAmount, money, MIN, MAX } from '../measure.js';
 
@@ -25,7 +26,7 @@ const code = (o) => `#${String(o._id).slice(-6).toUpperCase()}`;
 const payLine = (o) =>
   o.paymentMethod === 'cod'
     ? `OFFLINE - cash ${o.fulfilment === 'pickup' ? 'at shop' : 'on delivery'} (${o.paymentStatus})`
-    : `ONLINE - ${o.paymentMethod === 'online' ? 'Razorpay' : o.paymentMethod === 'gpay' ? 'Google Pay' : 'PhonePe'} Txn ${o.paymentRef || '-'} (${o.paymentStatus})`;
+    : `ONLINE - ${o.paymentMethod === 'gpay' ? 'Google Pay' : 'PhonePe'} Txn ${o.paymentRef || '-'} (${o.paymentStatus})`;
 
 // Message sent to the customer for each stage
 function customerMessage(order, shopName) {
@@ -53,10 +54,10 @@ async function informCustomer(order, shop) {
 // Customer places an order (items re-priced server side)
 router.post('/', requireRole('customer'), async (req, res, next) => {
   try {
-    const { shopId, items = [], fulfilment, paymentMethod, paymentRef = '', deliveryAddress = '' } = req.body;
+    const { shopId, items = [], fulfilment, paymentMethod, deliveryAddress = '' } = req.body;
     const errors = {};
     if (!['delivery', 'pickup'].includes(fulfilment)) errors.fulfilment = 'Choose home delivery or self pickup';
-    if (!['phonepe', 'gpay', 'cod', 'online'].includes(paymentMethod)) errors.paymentMethod = 'Select a payment method';
+    if (!['phonepe', 'gpay', 'cod'].includes(paymentMethod)) errors.paymentMethod = 'Select a payment method';
     if (fulfilment === 'delivery' && !deliveryAddress.trim()) errors.deliveryAddress = 'Delivery address is required';
     if (!items.length) errors.items = 'Your cart is empty';
     if (Object.keys(errors).length) return res.status(400).json({ message: 'Please fix the highlighted fields', errors });
@@ -66,7 +67,6 @@ router.post('/', requireRole('customer'), async (req, res, next) => {
     if (!access(shop).live) return res.status(400).json({ message: 'This shop is not available right now' });
     if (!shop.isOpen) return res.status(400).json({ message: 'This shop is currently closed' });
 
-    if (paymentMethod === 'online' && !shop.rzpKeyId) return res.status(400).json({ message: 'This shop does not accept card / online payment yet' });
     const opt = options(shop);
     let deliveryFee = 0;
     let away;
@@ -100,7 +100,7 @@ router.post('/', requireRole('customer'), async (req, res, next) => {
     const order = await Order.create({
       customer: req.user._id, shop: shop._id, items: lines, total, fulfilment, paymentMethod,
       deliveryFee, ...(away !== undefined && { distanceKm: +away.toFixed(1) }),
-      paymentRef: ['cod', 'online'].includes(paymentMethod) ? '' : String(paymentRef).trim(),
+      // the UTR is accepted only through /:id/proof, which checks it
       ...(fulfilment === 'delivery' && { deliveryAddress: deliveryAddress.trim(), deliveryLocation: req.user.location }),
       history: [{ status: 'placed' }],
       customerInfo: { firstName: req.user.firstName, lastName: req.user.lastName, mobile: req.user.mobile, email: req.user.email },
@@ -143,64 +143,74 @@ router.get('/', async (req, res, next) => {
 
 router.get('/:id', async (req, res, next) => {
   try {
-    let order = await Order.findById(req.params.id).populate(populate).lean();
+    const order = await Order.findById(req.params.id).populate(populate).lean();
     if (!order) return res.status(404).json({ message: 'Order not found' });
     const shop = req.user.role === 'owner' ? await Shop.findOne({ owner: req.user._id }) : null;
     const allowed = req.user.role === 'customer'
       ? String(order.customer?._id) === String(req.user._id)
       : String(order.shop._id) === String(shop?._id);
     if (!allowed) return res.status(403).json({ message: 'Not your order' });
-    if (await syncPayment(order)) order = await Order.findById(req.params.id).populate(populate).lean();
     res.json({ order });
   } catch (e) { next(e); }
 });
 
-// Customer paid in PhonePe / Google Pay and sends the transaction ID; the owner is told to check it
-router.patch('/:id/ref', requireRole('customer'), async (req, res, next) => {
+// Customer paid by QR and sends the UTR (and optionally the screenshot). The order is NOT marked paid:
+// only the shop owner can do that, after seeing the money in their payment app.
+router.post('/:id/proof', requireRole('customer'), upload.single('screenshot'), async (req, res, next) => {
+  const refuse = async (message, status = 400) => {
+    if (req.file) await Upload.deleteOne({ name: req.file.filename });
+    return res.status(status).json({ message });
+  };
   try {
-    const paymentRef = String(req.body.paymentRef || '').trim().slice(0, 40);
-    if (paymentRef.length < 6) return res.status(400).json({ message: 'Enter the transaction ID shown in the payment app' });
-    const order = await Order.findOneAndUpdate(
-      { _id: req.params.id, customer: req.user._id, paymentMethod: { $ne: 'cod' }, paymentStatus: { $ne: 'paid' }, status: { $ne: 'cancelled' } },
-      { paymentRef },
-      { returnDocument: 'after' }
-    );
-    if (!order) return res.status(400).json({ message: 'The transaction ID cannot be changed for this order' });
+    const utr = String(req.body.utr || '').replace(/\s/g, '');
+    if (!/^\d{12}$/.test(utr) || /^(\d)\1{11}$/.test(utr) || utr === '123456789012')
+      return refuse('Enter the 12-digit UTR number shown in your payment app');
+    const order = await Order.findOne({ _id: req.params.id, customer: req.user._id, paymentMethod: { $in: ['phonepe', 'gpay'] }, paymentStatus: { $ne: 'paid' }, status: { $ne: 'cancelled' } });
+    if (!order) return refuse('Payment proof cannot be sent for this order');
+    if (await Order.exists({ _id: { $ne: order._id }, $or: [{ 'paymentProof.utr': utr }, { paymentRef: utr }] }))
+      return refuse('This UTR number has already been used for another order. Send the UTR of this payment.');
+
+    if (order.paymentProof?.image && req.file) await Upload.deleteOne({ name: order.paymentProof.image });
+    order.paymentProof = {
+      utr, image: req.file?.filename || order.paymentProof?.image, status: 'submitted', at: new Date(),
+      warning: looksRecent(utr, order.createdAt) ? '' : 'The UTR does not look like a payment made after this order. Check very carefully.',
+    };
+    order.paymentRef = utr;
+    try { await order.save(); }
+    catch (e) { if (e.code === 11000) return refuse('This UTR number has already been used for another order.'); throw e; }
+
     const shop = await Shop.findById(order.shop);
-    const body = `${req.user.firstName} ${req.user.lastName} says Rs ${order.total} is paid for order ${code(order)}. Txn ${paymentRef}. Please check it in your payment app.`;
-    await Notification.create({ user: shop.owner, order: order._id, title: `Payment sent for ${code(order)}`, body });
-    sendSms(shop.mobile, `KiranaWala: ${body}`);
+    const body = `${req.user.firstName} ${req.user.lastName} says Rs ${order.total} is paid for order ${code(order)}. UTR ${utr}. Check your payment app, then accept or reject it.`;
+    await Notification.create({ user: shop.owner, order: order._id, title: `Check payment ${code(order)}`, body });
+    await sendSms(shop.mobile, `KiranaWala: ${body}`);
     res.json({ order });
   } catch (e) { next(e); }
 });
 
-// Online payment through the shop's Razorpay account: step 1, open a payment for this order
-router.post('/:id/razorpay', requireRole('customer'), async (req, res, next) => {
+// Owner checked the payment app: the money arrived, or it did not
+router.post('/:id/proof/:decision', requireRole('owner'), async (req, res, next) => {
   try {
-    const order = await Order.findOne({ _id: req.params.id, customer: req.user._id, paymentMethod: 'online', paymentStatus: { $ne: 'paid' }, status: { $ne: 'cancelled' } });
-    if (!order) return res.status(400).json({ message: 'This order cannot be paid online' });
-    const k = await shopKeys(order.shop);
-    if (!k) return res.status(400).json({ message: 'This shop has switched off online payment' });
-    if (await syncPayment(order)) return res.json({ paid: true });
-    const amount = Math.round(order.total * 100); // paise
-    if (!order.rzpOrderId) {
-      order.rzpOrderId = (await call(k.keyId, k.secret, '/orders', { amount, currency: 'INR', receipt: String(order._id), payment_capture: 1 })).id;
-      await order.save();
+    const { decision } = req.params;
+    if (!['accept', 'reject'].includes(decision)) return res.status(404).json({ message: 'Not found' });
+    const shop = await Shop.findOne({ owner: req.user._id });
+    const order = await Order.findOne({ _id: req.params.id, shop: shop._id, 'paymentProof.status': 'submitted', paymentStatus: { $ne: 'paid' } });
+    if (!order) return res.status(400).json({ message: 'There is no payment waiting to be checked' });
+    const id = code(order);
+    let title, body;
+    if (decision === 'accept') {
+      order.payments.push({ amount: order.total - (order.amountPaid || 0), note: `UPI, UTR ${order.paymentProof.utr}` });
+      order.set({ paymentStatus: 'paid', amountPaid: order.total, paidAt: new Date(), 'paymentProof.status': 'accepted' });
+      [title, body] = [`Payment confirmed ${id}`, `${shop.name} received your Rs ${order.total} for order ${id}.`];
+    } else {
+      const reason = String(req.body.reason || '').trim().slice(0, 200) || 'The money has not reached the shop';
+      order.set({ 'paymentProof.status': 'rejected', 'paymentProof.reason': reason });
+      [title, body] = [`Payment not accepted ${id}`, `${shop.name}: ${reason}. Please pay and send the correct UTR for order ${id}.`];
     }
-    res.json({ keyId: k.keyId, rzpOrderId: order.rzpOrderId, amount, shopName: k.shop.name, prefill: { name: `${req.user.firstName} ${req.user.lastName}`, email: req.user.email, contact: req.user.mobile } });
-  } catch (e) { next(e); }
-});
-
-// step 2: the payment window returns a signature, which proves the payment is genuine
-router.post('/:id/razorpay/verify', requireRole('customer'), async (req, res, next) => {
-  try {
-    const { razorpay_payment_id: paymentId = '', razorpay_signature: signature = '' } = req.body;
-    const order = await Order.findOne({ _id: req.params.id, customer: req.user._id }).lean();
-    const k = order?.rzpOrderId && await shopKeys(order.shop);
-    if (!k || !signatureOk(order.rzpOrderId, paymentId, signature, k.secret))
-      return res.status(400).json({ message: 'The payment could not be verified. If money was deducted, contact the shop.' });
-    await markPaid(order._id, String(paymentId));
-    res.json({ paid: true });
+    await order.save();
+    await Notification.create({ user: order.customer, order: order._id, title, body });
+    const customer = await User.findById(order.customer);
+    if (customer) await sendSms(customer.mobile, `KiranaWala: ${body}`);
+    res.json({ order });
   } catch (e) { next(e); }
 });
 

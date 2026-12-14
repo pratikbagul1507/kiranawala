@@ -9,7 +9,6 @@ import PasswordInput from '../components/PasswordInput.jsx';
 import { Spinner, useSlow } from '../components/Busy.jsx';
 import { compressImage } from '../lib/compress.js';
 import DeliveryFields from '../components/DeliveryFields.jsx';
-import RazorpayFields from '../components/RazorpayFields.jsx';
 import { readQrUrl } from '../lib/upi.js';
 import { api, strongPassword, passwordScore } from '../lib/api.js';
 import { LANGUAGES, languageForState } from '../lib/lang.js';
@@ -27,7 +26,6 @@ export default function RegisterForm({ role }) {
   const autoAddress = useRef(''); // last address filled from the map
   const [qr, setQr] = useState({ qrPhonePe: null, qrGPay: null });
   const [shopImage, setShopImage] = useState(null);
-  const [rzp, setRzp] = useState({ rzpKeyId: '', rzpSecret: '' });
   const [upiFound, setUpiFound] = useState({}); // what was read from each QR picture
   const checkQr = async (k, file) => {
     setUpiFound((x) => ({ ...x, [k]: file ? 'reading' : undefined }));
@@ -59,8 +57,6 @@ export default function RegisterForm({ role }) {
       const r = Number(delivery.perKmRate);
       if (delivery.perKmRate === '' || !(r >= 0 && r <= 1000)) e.perKmRate = 'Enter the charge per km (0 to 1000 rupees)';
     }
-    if (owner && rzp.rzpKeyId.trim() && !rzp.rzpSecret.trim()) e.rzpSecret = 'Enter the Key Secret also';
-    if (owner && rzp.rzpSecret.trim() && !rzp.rzpKeyId.trim()) e.rzpKeyId = 'Enter the Key ID also';
     if (!loc) e.map = 'Please select the location on the map';
     return e;
   };
@@ -74,7 +70,7 @@ export default function RegisterForm({ role }) {
     const fd = new FormData();
     fd.append('firstName', f.firstName); fd.append('lastName', f.lastName); fd.append('mobile', f.mobile); fd.append('email', f.email); fd.append('password', f.password);
     fd.append('lat', loc.lat); fd.append('lng', loc.lng); fd.append('language', language);
-    if (owner) { ['shopName', 'area', 'city', 'state', 'pincode'].forEach((k) => fd.append(k, f[k])); fd.append('shopAddress', f.address); Object.entries(delivery).forEach(([k, v]) => fd.append(k, v)); Object.entries(rzp).forEach(([k, v]) => fd.append(k, v.trim())); fd.append('qrPhonePe', qr.qrPhonePe); fd.append('qrGPay', qr.qrGPay); if (shopImage) fd.append('shopImage', shopImage); }
+    if (owner) { ['shopName', 'area', 'city', 'state', 'pincode'].forEach((k) => fd.append(k, f[k])); fd.append('shopAddress', f.address); Object.entries(delivery).forEach(([k, v]) => fd.append(k, v)); fd.append('qrPhonePe', qr.qrPhonePe); fd.append('qrGPay', qr.qrGPay); if (shopImage) fd.append('shopImage', shopImage); }
     else fd.append('address', f.address);
     sending.current = true; setBusy(true);
     try {
@@ -162,13 +158,11 @@ export default function RegisterForm({ role }) {
           <ul className="space-y-1 rounded-xl bg-ink-50 p-3 text-xs" aria-live="polite">
             {[['qrPhonePe', 'PhonePe'], ['qrGPay', 'Google Pay']].map(([k, l]) => upiFound[k] !== undefined && (
               <li key={k}>{upiFound[k] === 'reading' ? `Reading ${l} QR…`
-                : upiFound[k] ? <>✅ {l}: <strong>{upiFound[k].pa}</strong> {upiFound[k].mc && upiFound[k].mc !== '0000' ? '(business QR)' : '(personal QR: customers scan it or copy the ID)'}</>
+                : upiFound[k] ? <>✅ {l}: <strong>{upiFound[k].pa}</strong></>
                 : <span className="text-red-600">⚠️ {l}: this picture could not be read as a UPI QR. Upload a clear QR image.</span>}</li>
             ))}
           </ul>
         )}
-
-        {owner && <RazorpayFields value={rzp} onChange={(x) => { setRzp(x); setErrors((er) => ({ ...er, rzpKeyId: undefined, rzpSecret: undefined })); }} errors={errors} />}
 
         <Field label="Language" optional hint="Picked from your state; change it if you like. Product names show in this language, with English.">
           {(id) => (
